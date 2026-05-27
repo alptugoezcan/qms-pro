@@ -1,5 +1,7 @@
 # QMS Pro — Gıda Kalite Yönetim Sistemi
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2ea44f?style=for-the-badge)](https://alptugoezcan.github.io/qms-pro/)
+
 Detaylı teknik yapı ve Supabase geçiş hazırlığı için: `ARCHITECTURE.md`
 
 AI destekli, tek sayfada çalışan, çok firmalı gıda kalite operasyon paneli.
