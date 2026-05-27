@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080c0c">
+<link rel="icon" href="data:,">
+<title>QMS Pro — Gıda Kalite Yönetim Sistemi</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="app-locked">
+
+
+<!-- LOGIN SCREEN -->
+<section class="login-screen" id="login-screen">
+  <div class="login-brand">
+    <!-- Dekor elementler -->
+    <div class="grid-bg"></div>
+    <div class="login-orb login-orb-1"></div>
+    <div class="login-orb login-orb-2"></div>
+    <div class="login-orb login-orb-3"></div>
+
+    <!-- Sol içerik -->
+    <div class="login-content">
+      <div class="login-kicker">AI destekli kalite operasyon paneli</div>
+      <h1 class="login-title">Gıda kalite süreçlerini <span>tek panelde</span> yönet.</h1>
+      <p class="login-copy">DÖF/CAPA, müşteri şikayeti, kritik stok, fire analizi ve kavanoz kırılma PPM takibini portföy sunumuna uygun, gerçekçi bir kalite yönetim akışında birleştirir.</p>
+      <div class="login-pills">
+        <div class="login-pill">DÖF / CAPA</div>
+        <div class="login-pill">HACCP Risk</div>
+        <div class="login-pill">FSSC 22000</div>
+        <div class="login-pill">Fire Analizi</div>
+        <div class="login-pill">PPM Takibi</div>
+      </div>
+
+      <div class="login-ai-flow" aria-label="QMS Pro AI süreç akışı">
+        <div class="login-ai-flow-head">
+          <div class="login-ai-flow-kicker">AI destekli aksiyon yönetimi</div>
+          <div class="login-ai-flow-tag">5 Neden + 5W2H</div>
+        </div>
+        <p class="login-ai-flow-copy">Sorunu tanımlayın; QMS Pro aksiyon taslağını oluştursun, sorumlu ve termin takibini dashboard’da yönetin.</p>
+        <div class="login-ai-steps">
+          <div class="login-ai-step"><span>01</span><div><strong>Tanımla</strong><small>Uygunsuzluk, şikayet veya riski gir.</small></div></div>
+          <div class="login-ai-step"><span>02</span><div><strong>Oluştur</strong><small>AI kök neden ve aksiyon taslağı çıkarsın.</small></div></div>
+          <div class="login-ai-step"><span>03</span><div><strong>Yönet</strong><small>Sorumlu, termin ve durumu takip et.</small></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="login-panel-wrap">
+    <div class="login-panel">
+      <div class="login-panel-title" id="login-panel-title">Güvenli kalite paneli girişi</div>
+      <div class="login-panel-sub" id="login-panel-sub">Hesabınızla giriş yapın. Kayıtlar kullanıcı hesabına göre ayrılır; herkes kendi panelini görür.</div>
+      <div class="login-error" id="login-error" role="alert" aria-live="polite"></div>
+
+      <div id="login-form-area">
+        <div class="fg" style="margin-bottom:10px">
+          <label>E-posta</label>
+          <input type="email" id="login-email" value="quality@qmspro.demo" autocomplete="username">
+        </div>
+        <div class="fg" style="margin-bottom:12px">
+          <label>Şifre</label>
+          <input type="password" id="login-password" placeholder="Şifre" autocomplete="current-password">
+        </div>
+        <button class="btn btn-accent" id="login-btn" style="width:100%;justify-content:center" onclick="loginApp(false)">Giriş Yap</button>
+        <div class="login-divider">veya</div>
+        <button class="btn btn-ghost" id="login-demo-btn" style="width:100%;justify-content:center" onclick="loginApp(true)">Giriş Yap ve Demo Verileri Bu Hesaba Yükle</button>
+        <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="setAuthMode('register')" type="button">Yeni Hesap Oluştur</button>
+        <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="openSetupRequestModal()" type="button">Firma Kurulum Başvurusu</button>
+        <div class="login-note">Demo roller: <strong>operator@qmspro.demo</strong> / operator123 · <strong>quality@qmspro.demo</strong> / demo123 · <strong>manager@qmspro.demo</strong> / mudur123 · <strong>company.admin@qmspro.demo</strong> / firma123 · <strong>admin@qmspro.demo</strong> / admin2026<br>Artık çok firmalı yapı vardır: Platform Admin firmaları yönetir; Firma Yöneticisi sadece kendi firmasındaki kullanıcıları ve kalite süreçlerini yönetir.</div>
+        <div class="login-contact">İletişim: <a href="mailto:iletisim@qmspro.demo">iletisim@qmspro.demo</a></div>
+      </div>
+
+      <div id="register-form-area" style="display:none">
+        <div class="fg" style="margin-bottom:10px">
+          <label>Ad Soyad / Kullanıcı Adı</label>
+          <input type="text" id="register-name" placeholder="Örn. İnci Kalite" autocomplete="name">
+        </div>
+        <div class="fg" style="margin-bottom:10px">
+          <label>E-posta</label>
+          <input type="email" id="register-email" placeholder="ornek@mail.com" autocomplete="username">
+        </div>
+        <div class="fg" style="margin-bottom:10px">
+          <label>Şifre</label>
+          <input type="password" id="register-password" placeholder="En az 6 karakter" autocomplete="new-password">
+        </div>
+        <div class="fg" style="margin-bottom:10px">
+          <label>Şifre Tekrar</label>
+          <input type="password" id="register-password2" placeholder="Şifreyi tekrar yaz" autocomplete="new-password">
+        </div>
+        <div class="fg" style="margin-bottom:10px">
+          <label>Firma / Çalışma Alanı</label>
+          <select id="register-company-select"></select>
+        </div>
+        <label class="check-line" style="margin-bottom:8px">
+          <input type="checkbox" id="register-create-company" onchange="syncRegisterCompanyUI()">
+          <span>Yeni firma oluştur ve bu firmanın Firma Yöneticisi olarak başla</span>
+        </label>
+        <div class="fg" id="register-company-name-block" style="margin-bottom:12px;display:none">
+          <label>Yeni Firma Adı</label>
+          <input type="text" id="register-company-name" placeholder="Örn. Ege Foods A.Ş.">
+        </div>
+        <button class="btn btn-accent" id="register-btn" style="width:100%;justify-content:center" onclick="registerAccount()">Hesap Oluştur ve Giriş Yap</button>
+        <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:8px" onclick="setAuthMode('login')" type="button">Zaten hesabım var</button>
+        <div class="login-note">Mevcut firmaya katılan yeni hesap Operatör rolüyle başlar. Yeni firma oluşturan ilk kullanıcı Firma Yöneticisi olur.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="logo">
+      <div class="logo-dot"></div>
+      QMS Pro
+    </div>
+    <div class="logo-sub">Gıda Kalite Yönetim Sistemi</div>
+    <button class="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Menüyü aç/kapat" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="topbar-main">
+    <div class="topbar-context-row">
+      <div class="session-user" id="session-user">DEMO USER</div>
+      <div class="company-switcher" id="company-switcher" style="display:none">
+        <span id="company-switcher-label">Aktif Firma</span>
+        <select id="active-company-select" onchange="switchActiveCompany(this.value)"></select>
+      </div>
+      <div class="api-indicator" onclick="openApiModal()" title="API Ayarları">
+        <div class="api-dot" id="api-dot"></div>
+        <span id="api-status-text">AI: Demo mod</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-ghost btn-sm" id="role-admin-btn" onclick="openRoleAdminModal()" style="display:none">Firma & Yetki</button>
+      <button class="btn btn-ghost btn-sm" id="demo-data-btn" onclick="enableDemoMode(true)">Demo Veri</button>
+      <button class="btn btn-danger btn-sm" id="demo-exit-btn" onclick="disableDemoMode()" style="display:none">Demo Modunu Kapat</button>
+      <button class="btn btn-ghost btn-sm" onclick="logoutApp()">Çıkış</button>
+    </div>
+  </div>
+</header>
+
+<section id="platform-privacy-home" class="platform-privacy-home" style="display:none">
+  <div class="privacy-card">
+    <div class="privacy-eyebrow">QMS Pro Platform Yönetimi</div>
+    <h2>Firma verileri gizli tutulur</h2>
+    <p>Bu hesap uygulama sahibidir. DÖF, şikayet, stok, fire, cam ambalaj kırılma ve demo kalite kayıtları bu rolde görüntülenmez. Platform Admin yalnızca firma oluşturur, firma yöneticisi atar ve gerekirse firmayı sistemden kaldırır.</p>
+    <div class="privacy-actions">
+      <button class="btn btn-accent" onclick="openRoleAdminModal()">Yeni Firma / Firma Yöneticisi</button>
+    </div>
+  </div>
+  <div id="platform-admin-dynamic"></div>
+</section>
+
+<div class="mobile-nav-backdrop" onclick="toggleMobileMenu(false)" aria-hidden="true"></div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="mobile-sidebar-actions">
+      <button class="btn btn-ghost btn-sm" id="mobile-demo-data-btn" type="button" onclick="enableDemoMode(true); toggleMobileMenu(false);">Demo Veri</button>
+      <button class="btn btn-danger btn-sm" id="mobile-demo-exit-btn" type="button" onclick="disableDemoMode(); toggleMobileMenu(false);" style="display:none">Demo Modunu Kapat</button>
+      <button class="btn btn-ghost btn-sm" id="mobile-logout-btn" type="button" onclick="logoutApp(); toggleMobileMenu(false);">Çıkış</button>
+    </div>
+    <div class="sidebar-label">Genel Bakış</div>
+    <div class="sidebar-section">
+      <div class="nav-item active" onclick="showPanel('dashboard',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Gösterge Paneli
+        <span class="nav-badge" id="nb-acik">0</span>
+      </div>
+    </div>
+
+    <div class="sidebar-label">Uygunsuzluk</div>
+    <div class="sidebar-section">
+      <div class="nav-item" onclick="showPanel('dof',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        DÖF Formu
+      </div>
+      <div class="nav-item" onclick="showPanel('sikayet',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Şikayet Kaydı
+        <span class="nav-badge" id="nb-sik">0</span>
+      </div>
+      <div class="nav-item" onclick="showPanel('kayitlar',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        Tüm Kayıtlar
+      </div>
+    </div>
+
+    <div class="sidebar-label">Üretim</div>
+    <div class="sidebar-section">
+      <div class="nav-item" onclick="showPanel('stok',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        Stok Yönetimi
+        <span class="nav-badge" id="nb-stok">0</span>
+      </div>
+      <div class="nav-item" onclick="showPanel('fire',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        Fire Analizi
+      </div>
+      <div class="nav-item" onclick="showPanel('kavanoz',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3h8l1 4H7L8 3z"/><rect x="6" y="7" width="12" height="14" rx="1"/><path d="M10 11h4"/></svg>
+        Kavanoz Kırılma
+      </div>
+    </div>
+
+
+    <div class="sidebar-label">Kalite Güvence</div>
+    <div class="sidebar-section">
+      <div class="nav-item" onclick="showPanel('audit',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        İç / Dış Denetim
+        <span class="nav-badge" id="nb-audit">0</span>
+      </div>
+      <div class="nav-item" onclick="showPanel('docs',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+        Doküman Yönetimi
+        <span class="nav-badge" id="nb-docs">0</span>
+      </div>
+      <div class="nav-item" onclick="showPanel('responsibility',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Sorumluluk Matrisi
+        <span class="nav-badge" id="nb-resp">0</span>
+      </div>
+      <div class="nav-item" onclick="showPanel('supplier',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18"/><path d="M5 7v13h14V7"/><path d="M9 7V4h6v3"/><path d="M9 13h6"/></svg>
+        Tedarikçi Risk
+        <span class="nav-badge" id="nb-supplier">0</span>
+      </div>
+    </div>
+
+    <div class="sidebar-label">Kalite Kontrol</div>
+    <div class="sidebar-section">
+      <div class="nav-item" onclick="showPanel('qc',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v6.5L4 20a2 2 0 0 0 1.8 3h12.4a2 2 0 0 0 1.8-3L14 8.5V2"/><path d="M8 2h8"/><path d="M7 16h10"/></svg>
+        KK Formları
+        <span class="nav-badge" id="nb-qc">0</span>
+      </div>
+    </div>
+
+    <div class="sidebar-label">Analiz & İyileştirme</div>
+    <div class="sidebar-section">
+      <div class="nav-item" onclick="showPanel('advanced',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l3-3 3 2 5-7"/><circle cx="10" cy="12" r="1"/><circle cx="13" cy="14" r="1"/><circle cx="18" cy="7" r="1"/></svg>
+        FMEA / SPC
+        <span class="nav-badge" id="nb-advanced">0</span>
+      </div>
+      <div class="nav-item" onclick="showPanel('kpi',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        KPI & Trend
+      </div>
+      <div class="nav-item" onclick="showPanel('improvement',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/></svg>
+        Eğitim & İyileştirme
+        <span class="nav-badge" id="nb-imp">0</span>
+      </div>
+      <div class="nav-item" onclick="showPanel('competency',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        Yetkinlik Matrisi
+        <span class="nav-badge" id="nb-comp">0</span>
+      </div>
+    </div>
+
+    <div class="sidebar-label">Yapay Zeka</div>
+    <div class="sidebar-section">
+      <div class="nav-item" onclick="showPanel('ai',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        AI Asistan
+      </div>
+
+      <!-- AI Modu seçici — sadece mobil hamburger menüde görünür -->
+      <div class="mobile-ai-mode-block" id="mobile-ai-mode-block">
+        <div class="mobile-ai-mode-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;flex-shrink:0"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/></svg>
+          AI Modu
+          <span class="mobile-ai-mode-badge" id="mobile-ai-mode-badge">demo</span>
+        </div>
+        <div class="mobile-ai-mode-options">
+          <button type="button" class="mobile-ai-opt" id="mob-ai-opt-demo"
+            onclick="setMobileAIMode('demo')">
+            <span class="mob-opt-dot"></span>
+            <span class="mob-opt-text">
+              <strong>Demo</strong>
+              <span>Ücretsiz · sunucusuz</span>
+            </span>
+          </button>
+          <button type="button" class="mobile-ai-opt" id="mob-ai-opt-local"
+            onclick="setMobileAIMode('local')">
+            <span class="mob-opt-dot"></span>
+            <span class="mob-opt-text">
+              <strong>Kendi API Key'im</strong>
+              <span>Gerçek AI · test modu</span>
+            </span>
+          </button>
+          <button type="button" class="mobile-ai-opt" id="mob-ai-opt-proxy"
+            onclick="setMobileAIMode('proxy')">
+            <span class="mob-opt-dot"></span>
+            <span class="mob-opt-text">
+              <strong>Backend Proxy</strong>
+              <span>Üretim · güvenli mod</span>
+            </span>
+          </button>
+        </div>
+        <button type="button" class="mobile-ai-settings-btn"
+          onclick="openApiModal(); toggleMobileMenu(false);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          Bağlantı Ayarları
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ── PLATFORM ADMIN STATIC PANEL FALLBACK ── -->
+    <div id="panel-platform" class="panel">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Platform Yönetimi</div>
+          <div class="page-sub">Firma kurulumu, Firma Yöneticisi atama ve platform gizlilik merkezi</div>
+        </div>
+        <button class="btn btn-accent btn-sm" onclick="openRoleAdminModal()">Firma & Yetki</button>
+      </div>
+      <div class="card module-intro">
+        <div class="card-title">Gizlilik Notu</div>
+        <p>Platform Admin firma içi DÖF, şikayet, stok, fire, cam ambalaj kırılma ve demo kalite kayıtlarını görüntülemez. Bu panel yalnızca güvenli fallback alanıdır; ana Platform Admin ekranı üstteki platform yönetim merkezinde çalışır.</p>
+      </div>
+    </div>
+
+
+    <!-- ── DASHBOARD ── -->
+    <div id="panel-dashboard" class="panel active">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Genel Bakış</div>
+          <div class="page-sub">Tüm süreçler anlık</div>
+        </div>
+        <button class="btn btn-accent btn-sm" onclick="showPanel('dof', document.querySelector('.nav-item:nth-child(2)'))">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Yeni DÖF
+        </button>
+      </div>
+
+      <div class="metrics" id="dash-metrics">
+        <div class="metric"><div class="metric-val" id="dm-dof">0</div><div class="metric-label">Toplam DÖF</div></div>
+        <div class="metric"><div class="metric-val" style="color:var(--red)" id="dm-acik">0</div><div class="metric-label">Açık DÖF</div></div>
+        <div class="metric"><div class="metric-val" style="color:var(--orange)" id="dm-geciken">0</div><div class="metric-label">Geciken Termin</div></div>
+        <div class="metric"><div class="metric-val" style="color:var(--teal)" id="dm-kapali">0</div><div class="metric-label">Kapalı DÖF</div></div>
+        <div class="metric"><div class="metric-val" style="color:var(--orange)" id="dm-sik">0</div><div class="metric-label">Şikayet</div></div>
+        <div class="metric"><div class="metric-val" style="color:var(--red)" id="dm-krit">0</div><div class="metric-label">Kritik Stok</div></div>
+        <div class="metric"><div class="metric-val" style="color:var(--accent)" id="dm-fire">0 kg</div><div class="metric-label">Toplam Fire</div></div>
+      </div>
+      <div class="card qms-scope-card" id="quality-scope-dashboard">
+        <div class="card-title">QMS Pro kalite yönetim kapsamı</div>
+        <div class="scope-grid">
+          <div class="scope-item"><span>✓</span><div><strong>Kalite liderliği ve sorumluluk</strong><small>Rol bazlı yetki, sorumluluk matrisi ve görev sahipliği.</small></div></div>
+          <div class="scope-item"><span>✓</span><div><strong>Denetim ve kanıt</strong><small>İç tetkik bulguları, DÖF bağlantısı ve ek/kanıt referansları.</small></div></div>
+          <div class="scope-item"><span>✓</span><div><strong>Risk ve tedarikçi yönetimi</strong><small>Tedarikçi puanı, belge durumu, risk seviyesi ve aksiyon takibi.</small></div></div>
+          <div class="scope-item"><span>✓</span><div><strong>Metrikler ve yönetişim</strong><small>KPI, dashboard, trend ve yönetici görünümü.</small></div></div>
+          <div class="scope-item"><span>✓</span><div><strong>Eğitim ve yetkinlik</strong><small>Eğitim kayıtları, yetkinlik düzeyi ve değerlendirme takibi.</small></div></div>
+          <div class="scope-item"><span>✓</span><div><strong>FMEA, SPC ve süreç madenciliği</strong><small>RPN önceliklendirme, Cpk takibi ve Supabase’e hazır process mining altyapısı.</small></div></div>
+        </div>
+        <div class="scope-supabase-note">Canlı SaaS sürümünde dosya saklama, değiştirilemez audit log, mail bildirimleri ve kullanıcı bazlı veri izolasyonu Supabase Auth + Database + RLS + Storage ile taşınacaktır.</div>
+      </div>
+
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Son DÖF kayıtları
+          </div>
+          <div id="dash-dof-list"><div class="empty-row">Henüz kayıt yok</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Kaynak dağılımı (DÖF)
+          </div>
+          <div class="bar-wrap" id="dash-kaynak-bars"><div class="empty-row">Veri yok</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Kritik stok uyarıları
+        </div>
+        <div id="dash-stok-kritik"><div class="empty-row">Stok kaydı yok</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5"/><path d="M4 19h16"/><rect x="7" y="7" width="9" height="3" rx="1"/><rect x="7" y="12" width="12" height="3" rx="1"/></svg>
+          Aksiyon zaman çizelgesi
+        </div>
+        <div id="dash-action-timeline"><div class="empty-row">Açık aksiyon/DÖF kaydı yok</div></div>
+      </div>
+    </div>
+
+    <!-- ── DÖF FORMU ── -->
+    <div id="panel-dof" class="panel">
+      <div class="page-header">
+        <div>
+          <div class="page-title">DÖF / CAPA Formu</div>
+          <div class="page-sub">FR-07 — Düzeltici & Önleyici Faaliyet</div>
+        </div>
+      </div>
+      <div id="dof-alert" style="display:none"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Uygunsuzluk bilgileri
+        </div>
+        <div class="grid2">
+          <div class="fg"><label>Faaliyet Türü</label>
+            <select id="f-tur"><option>Düzeltici</option><option>Önleyici</option></select></div>
+          <div class="fg"><label>Geri Bildirim Kaynağı</label>
+            <select id="f-kaynak"><option>İç Tetkik</option><option>Müşteri Şikayetleri</option><option>Tedarikçi</option><option>Çalışan</option><option>Müşteri Tetkiki</option><option>Belgelendirme Tetkiki</option><option>Saha Denetimi</option></select></div>
+          <div class="fg"><label>Uygunsuzluğun Kaynağı</label>
+            <select id="f-upkaynak"><option>Sistem</option><option>Hammadde</option><option>Ekipman-Altyapı</option><option>Yardımcı Malzeme</option><option>Çalışan</option><option>Son Ürün</option><option>Diğer</option></select></div>
+          <div class="fg"><label>İlgili Bölüm</label>
+            <select id="f-bolum"><option>Kalite</option><option>Üretim</option><option>Satınalma</option><option>Bakım</option><option>İnsan Kaynakları</option><option>Satış</option><option>Üst Yönetim</option><option>KYT</option><option>GGEL</option></select></div>
+          <div class="fg"><label>İlgili Ürün / Süreç</label>
+            <input type="text" id="f-urun" placeholder="ör. Konserve Bamya, Soğuk Zincir"></div>
+          <div class="fg"><label>Planlanan Kapanma Tarihi</label>
+            <input type="date" id="f-tarih"></div>
+          <div class="fg"><label>Sorumlu Kişi</label>
+            <input type="text" id="f-sorumlu" placeholder="Ad Soyad"></div>
+          <div class="fg"><label>Onaylayan</label>
+            <input type="text" id="f-onay" placeholder="Ad Soyad"></div>
+          <div class="fg col-full"><label>Uygunsuzluk Açıklaması</label>
+            <textarea id="f-aciklama" placeholder="Uygunsuzluğu detaylı açıklayın — ne oldu, nerede, ne zaman, ne kadar etkilendi?"></textarea></div>
+          <div class="fg col-full"><label>Anlık Düzeltme Faaliyetleri</label>
+            <textarea id="f-duzeltme" placeholder="Hemen alınan tedbirler..."></textarea></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          5 Neden Analizi
+          <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="aiNeden()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/></svg>
+            AI ile doldur
+          </button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px" id="neden-container">
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="neden-num">1</div>
+            <input type="text" class="neden-input" placeholder="Neden 1 — ilk gözlemlenen neden" style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:var(--font-body);font-size:13px;padding:8px 11px;width:100%;outline:none">
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="neden-num">2</div>
+            <input type="text" class="neden-input" placeholder="Neden 2" style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:var(--font-body);font-size:13px;padding:8px 11px;width:100%;outline:none">
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="neden-num">3</div>
+            <input type="text" class="neden-input" placeholder="Neden 3" style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:var(--font-body);font-size:13px;padding:8px 11px;width:100%;outline:none">
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="neden-num">4</div>
+            <input type="text" class="neden-input" placeholder="Neden 4" style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);color:var(--text);font-family:var(--font-body);font-size:13px;padding:8px 11px;width:100%;outline:none">
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="neden-num" style="color:var(--red)">5</div>
+            <input type="text" class="neden-input" placeholder="Neden 5 — kök neden" style="background:var(--bg3);border:1px solid rgba(255,82,82,.25);border-radius:var(--r);color:var(--text);font-family:var(--font-body);font-size:13px;padding:8px 11px;width:100%;outline:none">
+          </div>
+        </div>
+        <div id="neden-ai-out"></div>
+        <div class="grid2" style="margin-top:12px">
+          <div class="fg"><label>Kök Neden Sınıfı</label>
+            <select id="f-kokneden"><option>Ekipman</option><option>Malzeme</option><option>Ortam</option><option>Ölçüm</option><option>Metot</option><option>İnsan</option></select></div>
+          <div class="fg"><label>Doğrulama Durumu</label>
+            <select id="f-dogrulama"><option>Beklemede</option><option>Doğrulandı — Etkili</option><option>Doğrulandı — Etkisiz</option></select></div>
+          <div class="fg"><label>Etkinlik Kontrol Tarihi</label><input type="date" id="f-etkinlik-tarih"></div>
+          <div class="fg"><label>Etkinlik Kontrol Sorumlusu</label><input type="text" id="f-etkinlik-sorumlu" placeholder="Ad Soyad"></div>
+          <div class="fg col-full"><label>Etkinlik Kontrol Notu</label><textarea id="f-etkinlik-sonuc" placeholder="Aksiyon sonrası tekrar kontrol sonucu, gözlem, ölçüm veya kanıt özeti..."></textarea></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Düzeltici / Önleyici Faaliyetler
+          <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="aiAksiyon()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83"/></svg>
+            AI öneri
+          </button>
+        </div>
+        <div class="fg col-full">
+          <label>Planlanan Aksiyonlar</label>
+          <textarea id="f-aksiyon" placeholder="Aksiyonlar, sorumlular, terminler..." style="min-height:88px"></textarea>
+        </div>
+        <div class="fg col-full" style="margin-top:12px">
+          <label>Kanıt / Ek Dosya</label>
+          <input type="file" id="f-kanit" multiple>
+          <div class="field-hint">Demo sürümde dosyanın kendisi değil; dosya adı, türü ve boyutu kayıt altına alınır. Gerçek sistemde Supabase Storage/Firebase Storage kullanılmalıdır.</div>
+        </div>
+        <div id="aksiyon-ai-out"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-ghost" onclick="clearDOF()">Temizle</button>
+        <button class="btn btn-accent" onclick="saveDOF()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          DÖF Kaydet
+        </button>
+      </div>
+    </div>
+
+    <!-- ── ŞİKAYET ── -->
+    <div id="panel-sikayet" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">Şikayet Kaydı</div><div class="page-sub">Müşteri & tedarikçi bildirimleri</div></div>
+      </div>
+      <div id="sik-alert" style="display:none"></div>
+      <div class="card">
+        <div class="card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+          Yeni şikayet
+        </div>
+        <div class="grid2">
+          <div class="fg"><label>Müşteri</label><input type="text" id="s-musteri" placeholder="Müşteri adı"></div>
+          <div class="fg"><label>Şikayet Kategorisi</label>
+            <select id="s-kategori"><option value="F">F — Fiziksel</option><option value="B">B — Biyolojik</option><option value="K">K — Kimyasal</option><option value="D">D — Diğer</option></select></div>
+          <div class="fg"><label>Şikayet Konusu</label><input type="text" id="s-konu" placeholder="ör. Cam, E.Coli, Aflatoksin"></div>
+          <div class="fg"><label>Etkilenen Miktar (ton)</label><input type="number" id="s-miktar" placeholder="0" min="0" step="0.1"></div>
+          <div class="fg"><label>Ay</label>
+            <select id="s-ay"><option>Ocak</option><option>Şubat</option><option>Mart</option><option>Nisan</option><option>Mayıs</option><option>Haziran</option><option>Temmuz</option><option>Ağustos</option><option>Eylül</option><option>Ekim</option><option>Kasım</option><option>Aralık</option></select></div>
+          <div class="fg"><label>Müşteri Memnuniyeti</label>
+            <select id="s-mem"><option>Sağlandı</option><option>Sağlanamadı</option><option>Değerlendiriliyor</option></select></div>
+          <div class="fg col-full"><label>Şikayet Detayı</label><textarea id="s-detay" placeholder="Açıklama..."></textarea></div>
+          <div class="fg"><label>DÖF Açıldı mı?</label>
+            <select id="s-dof"><option>Evet</option><option>Hayır</option></select></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost btn-sm" onclick="aiSikayet()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg>
+            AI müşteri yanıtı oluştur
+          </button>
+          <button class="btn btn-accent" onclick="saveSikayet()">Şikayeti Kaydet</button>
+        </div>
+        <div id="sik-ai-out"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Kayıtlı Şikayetler</div>
+        <div class="tw">
+          <table>
+            <thead><tr><th>No</th><th>Müşteri</th><th>Kategori</th><th>Konu</th><th>Miktar</th><th>Ay</th><th>Memnuniyet</th><th>DÖF</th><th>İşlem</th></tr></thead>
+            <tbody id="sik-panel-rows"><tr><td colspan="9" class="empty-row">Şikayet kaydı yok</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── KAYITLAR ── -->
+    <div id="panel-kayitlar" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">Tüm Kayıtlar</div><div class="page-sub">DÖF & şikayet arşivi</div></div>
+        <button class="btn btn-ghost btn-sm" onclick="exportCSV()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          CSV İndir
+        </button>
+      </div>
+      <div class="card">
+        <div class="card-title">DÖF Kayıtları</div>
+        <div class="tw">
+          <table>
+            <thead><tr><th>DÖF No</th><th>Tür</th><th>Kaynak</th><th>Ürün/Süreç</th><th>Bölüm</th><th>Termin</th><th>Termin Durumu</th><th>Durum</th><th>İşlem</th></tr></thead>
+            <tbody id="kayit-dof-rows"><tr><td colspan="9" class="empty-row">Kayıt yok</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Şikayet Kayıtları</div>
+        <div class="tw">
+          <table>
+            <thead><tr><th>No</th><th>Müşteri</th><th>Kategori</th><th>Konu</th><th>Miktar</th><th>Ay</th><th>Memnuniyet</th><th>DÖF</th><th>İşlem</th></tr></thead>
+            <tbody id="kayit-sik-rows"><tr><td colspan="9" class="empty-row">Kayıt yok</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── STOK ── -->
+    <div id="panel-stok" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">Stok Yönetimi</div><div class="page-sub">STOK_TAKİP — Anlık durum</div></div>
+      </div>
+      <div id="stok-alert" style="display:none"></div>
+      <div class="metrics">
+        <div class="metric"><div class="metric-val" id="sm-toplam">1</div><div class="metric-label">Toplam Ürün</div></div>
+        <div class="metric"><div class="metric-val" style="color:var(--red)" id="sm-kritik">0</div><div class="metric-label">Kritik</div></div>
+        <div class="metric"><div class="metric-val" style="color:var(--orange)" id="sm-dusuk">0</div><div class="metric-label">Düşük</div></div>
+        <div class="metric"><div class="metric-val" style="color:var(--teal)" id="sm-normal">1</div><div class="metric-label">Normal</div></div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Yeni ürün ekle
+          </div>
+          <div class="fg" style="margin-bottom:8px"><label>Ürün Adı</label><input type="text" id="sg-ad" placeholder="ör. Karton Koli, Bamya..."></div>
+          <div class="fg" style="margin-bottom:8px"><label>Özellik</label><input type="text" id="sg-ozellik" placeholder="ör. 1000cc, A Hattı"></div>
+          <div class="grid2" style="margin-bottom:8px">
+            <div class="fg"><label>Giren</label><input type="number" id="sg-giren" placeholder="0" min="0"></div>
+            <div class="fg"><label>Kullanılan</label><input type="number" id="sg-kullanilan" placeholder="0" min="0"></div>
+          </div>
+          <div class="grid2" style="margin-bottom:8px">
+            <div class="fg"><label>Birim</label><select id="sg-birim"><option>adet</option><option>kg</option><option>ton</option><option>litre</option><option>paket</option><option>koli</option></select></div>
+            <div class="fg"><label>Min. Stok</label><input type="number" id="sg-min" placeholder="0" min="0"></div>
+          </div>
+          <button class="btn btn-accent" style="width:100%" onclick="saveStok()">Ekle</button>
+        </div>
+        <div class="card">
+          <div class="card-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+            Stok güncelle
+          </div>
+          <div class="fg" style="margin-bottom:8px"><label>Ürün</label><select id="sg-urun-sec"><option value="">— Seçin —</option></select></div>
+          <div class="fg" style="margin-bottom:8px"><label>İşlem</label>
+            <select id="sg-islem"><option value="giris">Giriş (stok ekleme)</option><option value="cikis">Çıkış (kullanım)</option></select></div>
+          <div class="fg" style="margin-bottom:12px"><label>Miktar</label><input type="number" id="sg-miktar" placeholder="0" min="0"></div>
+          <button class="btn btn-ghost" style="width:100%" onclick="updateStok()">Güncelle</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Stok Durumu</div>
+        <div class="tw">
+          <table>
+            <thead><tr><th style="width:25%">Malzeme/Ürün</th><th style="width:12%">Giren</th><th style="width:12%">Kullanılan</th><th style="width:20%">Kalan</th><th style="width:8%">Birim</th><th style="width:10%">Min</th><th style="width:13%">Durum</th></tr></thead>
+            <tbody id="stok-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FIRE ── -->
+    <div id="panel-fire" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">Fire Analizi</div><div class="page-sub">Hat & ürün bazlı kayıp takibi</div></div>
+      </div>
+      <div id="fire-alert" style="display:none"></div>
+      <div class="card">
+        <div class="card-title">Yeni fire kaydı</div>
+        <div class="grid3">
+          <div class="fg"><label>Ürün</label><input type="text" id="fr-urun" placeholder="Bamya, Mısır..."></div>
+          <div class="fg"><label>Hat</label><select id="fr-hat"><option>A Hattı</option><option>B Hattı</option><option>C Hattı</option><option>D Hattı</option><option>Diğer</option></select></div>
+          <div class="fg"><label>Operatör</label><input type="text" id="fr-operator" placeholder="Ad Soyad"></div>
+          <div class="fg"><label>Fire (kg)</label><input type="number" id="fr-fire" placeholder="0" min="0"></div>
+          <div class="fg"><label>İşlenen (kg)</label><input type="number" id="fr-islem" placeholder="0" min="0"></div>
+          <div class="fg"><label>Tarih</label><input type="date" id="fr-tarih"></div>
+          <div class="fg col-full"><label>Açıklama</label><textarea id="fr-aciklama" placeholder="Fire neden oluştu?"></textarea></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-accent" onclick="saveFire()">Fire Kaydet</button>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><div class="metric-val" id="fm-toplam">0</div><div class="metric-label">Toplam Kayıt</div></div>
+        <div class="metric"><div class="metric-val" id="fm-fire">0 kg</div><div class="metric-label">Toplam Fire</div></div>
+        <div class="metric"><div class="metric-val" style="color:var(--orange)" id="fm-oran">%0.0</div><div class="metric-label">Ort. Fire Oranı</div></div>
+        <div class="metric"><div class="metric-val" style="color:var(--red)" id="fm-en-fazla">—</div><div class="metric-label">En Yüksek</div></div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="card-title">Hat bazlı fire (kg)</div>
+          <div class="chart-wrap" style="height:220px"><canvas id="fireHatChart" role="img" aria-label="Hat bazlı fire miktarı"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Ürün bazlı dağılım</div>
+          <div class="chart-wrap" style="height:220px"><canvas id="fireUrunChart" role="img" aria-label="Ürün bazlı fire dağılımı"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Fire kayıtları</div>
+        <div class="tw">
+          <table>
+            <thead><tr><th>Ürün</th><th>Hat</th><th>Fire (kg)</th><th>İşlenen (kg)</th><th>Oran</th><th>Operatör</th><th>Tarih</th></tr></thead>
+            <tbody id="fire-rows"><tr><td colspan="7" class="empty-row">Henüz kayıt yok</td></tr></tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn btn-ghost btn-sm" onclick="aiFireAnaliz()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4"/></svg>
+            AI fire analizi
+          </button>
+          <button class="btn btn-ghost btn-sm" onclick="exportFireCSV()">CSV İndir</button>
+        </div>
+        <div id="fire-ai-out"></div>
+      </div>
+    </div>
+
+    <!-- ── KAVANOZ ── -->
+    <div id="panel-kavanoz" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">Kavanoz Kırılma</div><div class="page-sub">PPM takibi & kırılma noktası analizi</div></div>
+      </div>
+      <div id="kav-alert" style="display:none"></div>
+      <div class="card">
+        <div class="card-title">Yeni kırılma kaydı</div>
+        <div class="grid3">
+          <div class="fg"><label>Ürün</label><input type="text" id="kv-urun" placeholder="ör. Sun dried domates"></div>
+          <div class="fg"><label>Kavanoz Cinsi</label>
+            <select id="kv-cins"><option>210cc</option><option>314cc Köşeli</option><option>314cc Anfora</option><option>320cc</option><option>370cc</option><option>500cc</option><option>1000cc</option><option>2650cc</option></select></div>
+          <div class="fg"><label>Tarih</label><input type="date" id="kv-tarih"></div>
+          <div class="fg"><label>İşlenen (adet)</label><input type="number" id="kv-islem" placeholder="0" min="0"></div>
+          <div class="fg"><label>Kırılan (adet)</label><input type="number" id="kv-kirilan" placeholder="0" min="0"></div>
+          <div class="fg"><label>Kırılma Yeri</label>
+            <select id="kv-yer"><option>Paletten kırık çıktı</option><option>Dolum masasından düştü</option><option>Üç yollu banttan düştü</option><option>Kapamaya verilen paletten</option><option>Pastörizeye giden banttan</option><option>Salamuraya giden banttan</option><option>Boş kavanoz paletinden</option><option>Pastörizede</option><option>Terazi masasından</option></select></div>
+        </div>
+        <div class="actions"><button class="btn btn-accent" onclick="saveKavanoz()">Kaydet</button></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Kırılma noktası dağılımı</div>
+        <div class="chart-wrap" style="height:280px"><canvas id="kavYerChart" role="img" aria-label="Kırılma yeri dağılımı"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Kayıtlar</div>
+        <div class="tw">
+          <table>
+            <thead><tr><th style="width:22%">Ürün</th><th style="width:12%">Cins</th><th style="width:13%">İşlenen</th><th style="width:10%">Kırılan</th><th style="width:10%">PPM</th><th style="width:33%">Kırılma Yeri</th></tr></thead>
+            <tbody id="kav-rows"><tr><td colspan="6" class="empty-row">Kayıt yok</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ── İÇ TETKİK / DENETİM ── -->
+    <div id="panel-audit" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">İç Tetkik / Denetim Yönetimi</div><div class="page-sub">Denetim planı, bulgular, uygunsuzluk ve takip durumu</div></div>
+      </div>
+      <div class="card module-intro">
+        <div class="card-title">KA kapsamı</div>
+        <p>İç tetkik kayıtları; standart maddesi, denetlenen bölüm, bulgu tipi ve DÖF bağlantısı ile izlenir. Bulgular gerektiğinde DÖF/CAPA sürecine aktarılır.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Yeni tetkik bulgusu</div>
+        <div class="grid3">
+          <div class="fg"><label>Tarih</label><input type="date" id="au-date"></div>
+          <div class="fg"><label>Denetim Türü</label><select id="au-type"><option>İç Tetkik</option><option>Dış Denetim</option><option>Müşteri Denetimi</option><option>Belgelendirme Denetimi</option><option>Görsel Denetim</option><option>Uygunluk Kontrolü</option><option>Tedarikçi Denetimi</option></select></div>
+          <div class="fg"><label>Bölüm</label><input id="au-dept" placeholder="Kalite / Üretim / Depo"></div>
+          <div class="fg"><label>Denetçi</label><input id="au-auditor" placeholder="Denetçi adı"></div>
+          <div class="fg"><label>Standart / Madde</label><input id="au-clause" placeholder="ISO 9001 8.7 / FSSC PRP..."></div>
+          <div class="fg"><label>Bulgu Tipi</label><select id="au-finding"><option>Majör Uygunsuzluk</option><option>Minör Uygunsuzluk</option><option>Gözlem</option><option>İyileştirme Fırsatı</option></select></div>
+        </div>
+        <div class="fg" style="margin-top:10px"><label>Bulgu Açıklaması</label><textarea id="au-note" placeholder="Denetim bulgusunu yazın..."></textarea></div>
+        <div class="actions"><button class="btn btn-accent" onclick="saveAuditRecord()">Tetkik Kaydı Oluştur</button></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Tetkik kayıtları</div>
+        <div class="tw"><table><thead><tr><th>Tarih</th><th>Tür</th><th>Bölüm</th><th>Bulgu</th><th>Madde</th><th>Durum</th><th>DÖF Bağlantısı</th><th>İşlem</th></tr></thead><tbody id="audit-rows"><tr><td colspan="8" class="empty-row">Kayıt yok</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ── KALİTE KONTROL FORMLARI ── -->
+    <div id="panel-qc" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">Kalite Kontrol Formları</div><div class="page-sub">Ürün testi, giriş kalite, proses kontrol, son kontrol ve kabul örneklemesi</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Yeni KK sonucu</div>
+        <div class="grid3 qc-spec-grid">
+          <div class="fg"><label>Tarih</label><input type="date" id="qc-date"></div>
+          <div class="fg"><label>Kontrol Tipi</label><select id="qc-type"><option>Giriş Kalite Kontrol</option><option>Proses Kontrol</option><option>Son Ürün Kontrol</option><option>Kabul Örneklemesi</option><option>Ürün Testi</option></select></div>
+          <div class="fg"><label>Ürün / Lot</label><input id="qc-product" placeholder="Kornişon Turşu / LOT..."></div>
+          <div class="fg"><label>Parametre</label><input id="qc-param" placeholder="pH, vakum, gramaj, briks..."></div>
+          <div class="fg"><label>Sonuç</label><input id="qc-result" oninput="syncQCAutoDecision()" placeholder="3.65 / 370 / -0.35"></div>
+          <div class="fg"><label>Birim</label><input id="qc-unit" oninput="syncQCAutoDecision()" placeholder="pH / g / bar / °Brix"></div>
+          <div class="fg"><label>Alt Limit</label><input id="qc-lower" oninput="syncQCAutoDecision()" placeholder="örn. 3.20"></div>
+          <div class="fg"><label>Üst Limit</label><input id="qc-upper" oninput="syncQCAutoDecision()" placeholder="örn. 3.80"></div>
+          <div class="fg"><label>Numune Sayısı</label><input id="qc-sample" placeholder="örn. n=5"></div>
+          <div class="fg"><label>Ölçüm Cihazı</label><input id="qc-equipment" placeholder="pH metre / tartı / vakum ölçer"></div>
+          <div class="fg"><label>Karar</label><select id="qc-decision"><option>Uygun</option><option>Şartlı Kabul</option><option>Uygunsuz</option><option>Tekrar Kontrol</option></select></div>
+        </div>
+        <div id="qc-auto-note" class="module-hint" style="margin-top:10px">Alt/üst limit ve sayısal sonuç girersen sistem kararı otomatik önerir.</div>
+        <div class="fg" style="margin-top:10px"><label>Not</label><textarea id="qc-note" placeholder="Kontrol notu, örnekleme planı, sapma açıklaması..."></textarea></div>
+        <div class="actions"><button class="btn btn-accent" onclick="saveQCRecord()">KK Kaydı Oluştur</button></div>
+      </div>
+      <div class="card">
+        <div class="card-title">KK kayıtları</div>
+        <div class="tw"><table><thead><tr><th>Tarih</th><th>Tip</th><th>Ürün/Lot</th><th>Parametre</th><th>Sonuç</th><th>Spesifikasyon</th><th>Numune/Cihaz</th><th>Karar</th><th>Kontrol Eden</th><th>İşlem</th></tr></thead><tbody id="qc-rows"><tr><td colspan="10" class="empty-row">Kayıt yok</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ── DOKÜMAN YÖNETİMİ ── -->
+    <div id="panel-docs" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">Doküman Yönetimi</div><div class="page-sub">SOP, talimat, form, revizyon ve gözden geçirme takibi</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Yeni doküman kaydı</div>
+        <div class="grid3 doc-approval-grid">
+          <div class="fg"><label>Doküman No</label><input id="doc-code" placeholder="QMS-SOP-001"></div>
+          <div class="fg"><label>Başlık</label><input id="doc-title" placeholder="Kapak Kapama Kontrol Prosedürü"></div>
+          <div class="fg"><label>Tür</label><select id="doc-type"><option>SOP</option><option>Talimat</option><option>Form</option><option>Plan</option><option>Politika</option></select></div>
+          <div class="fg"><label>Revizyon</label><input id="doc-rev" placeholder="00 / 01"></div>
+          <div class="fg"><label>Sorumlu</label><input id="doc-owner" placeholder="Kalite Müdürü"></div>
+          <div class="fg"><label>Durum</label><select id="doc-status"><option>Yürürlükte</option><option>Revizyon Bekliyor</option><option>Taslak</option><option>İptal</option></select></div>
+          <div class="fg"><label>Hazırlayan</label><input id="doc-prepared" placeholder="Hazırlayan kişi"></div>
+          <div class="fg"><label>Kontrol Eden</label><input id="doc-checked" placeholder="Kontrol eden kişi"></div>
+          <div class="fg"><label>Onaylayan</label><input id="doc-approved" placeholder="Onaylayan kişi"></div>
+          <div class="fg"><label>Yayın Tarihi</label><input type="date" id="doc-issued"></div>
+          <div class="fg"><label>Son Revizyon Tarihi</label><input type="date" id="doc-rev-date"></div>
+          <div class="fg"><label>Gözden Geçirme</label><input type="date" id="doc-review"></div>
+        </div>
+        <div class="fg" style="margin-top:10px"><label>Revizyon Nedeni / Değişiklik Özeti</label><textarea id="doc-rev-reason" placeholder="Örn. Kalibrasyon takip adımı eklendi, form kodu değişti..."></textarea></div>
+        <div class="fg" style="margin-top:10px"><label>Dosya / Ek Referansı</label><input id="doc-file-ref" placeholder="Örn. QMS-SOP-001_rev01.pdf / klasör yolu / bağlantı"></div>
+        <div class="actions"><button class="btn btn-accent" onclick="saveDocumentRecord()">Doküman Kaydet</button></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Doküman listesi</div>
+        <div class="tw"><table><thead><tr><th>Doküman No</th><th>Başlık</th><th>Tür</th><th>Rev.</th><th>Hazırlayan / Kontrol / Onay</th><th>Durum</th><th>Gözden Geçirme</th><th>Revizyon Geçmişi</th></tr></thead><tbody id="doc-rows"><tr><td colspan="8" class="empty-row">Kayıt yok</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ── SORUMLULUK MATRİSİ ── -->
+    <div id="panel-responsibility" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">Sorumluluk Matrisi</div><div class="page-sub">Kalite liderliği, süreç sahipliği, onay yetkisi ve gözden geçirme takibi</div></div>
+      </div>
+      <div class="card module-intro"><div class="card-title">Kalite liderliği ve kültürü</div><p>Bu alan, süreç sahiplerini ve karar yetkilerini görünür hale getirir. Canlı sistemde rol bazlı yetkiler Supabase Auth + RLS ile zorunlu hale getirilecektir.</p></div>
+      <div class="card">
+        <div class="card-title">Yeni sorumluluk kaydı</div>
+        <div class="grid3">
+          <div class="fg"><label>Süreç / Alan</label><input id="resp-process" placeholder="DÖF kapanış onayı / Doküman revizyonu"></div>
+          <div class="fg"><label>Süreç Sahibi</label><input id="resp-owner" placeholder="Kalite Müdürü"></div>
+          <div class="fg"><label>Destek Rol / Departman</label><input id="resp-support" placeholder="Üretim / Satınalma / İK"></div>
+          <div class="fg"><label>Karar Yetkisi</label><select id="resp-authority"><option>Onaylar</option><option>İnceler</option><option>Uygular</option><option>Bilgilendirilir</option></select></div>
+          <div class="fg"><label>Gözden Geçirme Tarihi</label><input type="date" id="resp-review"></div>
+          <div class="fg"><label>Durum</label><select id="resp-status"><option>Aktif</option><option>Gözden Geçirme Gerekli</option><option>Revizyon Bekliyor</option><option>Pasif</option></select></div>
+        </div>
+        <div class="fg" style="margin-top:10px"><label>Not</label><textarea id="resp-note" placeholder="Sorumluluk açıklaması, yedek kişi, RACI notu..."></textarea></div>
+        <div class="actions"><button class="btn btn-accent" onclick="saveResponsibilityRecord()">Sorumluluk Kaydet</button></div>
+      </div>
+      <div class="card"><div class="card-title">Sorumluluk kayıtları</div><div class="tw"><table><thead><tr><th>Süreç</th><th>Sahip</th><th>Destek</th><th>Yetki</th><th>Gözden Geçirme</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="resp-rows"><tr><td colspan="7" class="empty-row">Kayıt yok</td></tr></tbody></table></div></div>
+    </div>
+
+    <!-- ── TEDARİKÇİ RİSK YÖNETİMİ ── -->
+    <div id="panel-supplier" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">Tedarikçi Risk Yönetimi</div><div class="page-sub">Tedarikçi değerlendirme, belge durumu, risk seviyesi ve aksiyon takibi</div></div>
+      </div>
+      <div class="card module-intro"><div class="card-title">Risk ve tedarik zinciri</div><p>Bu modül demo düzeyinde tedarikçi nitelendirme ve izleme sağlar. Gerçek belge yükleme, onay akışı ve tedarikçi portalı Supabase Storage + RLS tarafında tamamlanacaktır.</p></div>
+      <div class="card">
+        <div class="card-title">Yeni tedarikçi değerlendirmesi</div>
+        <div class="grid3">
+          <div class="fg"><label>Tedarikçi Adı</label><input id="sup-name" placeholder="Örn. Ege Cam Ambalaj"></div>
+          <div class="fg"><label>Kategori</label><select id="sup-category"><option>Hammadde</option><option>Ambalaj</option><option>Temizlik Kimyasalı</option><option>Lojistik</option><option>Bakım / Teknik Servis</option><option>Laboratuvar</option></select></div>
+          <div class="fg"><label>Risk Seviyesi</label><select id="sup-risk"><option>Düşük</option><option>Orta</option><option>Yüksek</option><option>Kritik</option></select></div>
+          <div class="fg"><label>Onay Durumu</label><select id="sup-approval"><option>Onaylı</option><option>Şartlı Onaylı</option><option>Onay Bekliyor</option><option>Onaysız</option></select></div>
+          <div class="fg"><label>Belge Durumu</label><select id="sup-doc"><option>Tam</option><option>Eksik Belge</option><option>Süresi Yaklaşıyor</option><option>Süresi Geçmiş</option></select></div>
+          <div class="fg"><label>Son Değerlendirme</label><input type="date" id="supplier-eval-date"></div>
+          <div class="fg"><label>Puan / 100</label><input type="number" id="sup-score" min="0" max="100" placeholder="85"></div>
+          <div class="fg"><label>Sorumlu</label><input id="sup-owner" placeholder="Satınalma / Kalite"></div>
+          <div class="fg"><label>Aksiyon Durumu</label><select id="sup-action-status"><option>Aksiyon Yok</option><option>Aksiyon Açık</option><option>Takipte</option><option>Kapandı</option></select></div>
+        </div>
+        <div class="fg" style="margin-top:10px"><label>Aksiyon / Not</label><textarea id="sup-action" placeholder="Eksik belge, yeniden değerlendirme, tedarikçi aksiyonu..."></textarea></div>
+        <div class="actions"><button class="btn btn-accent" onclick="saveSupplierRecord()">Tedarikçi Kaydet</button></div>
+      </div>
+      <div class="card"><div class="card-title">Tedarikçi kayıtları</div><div class="tw"><table><thead><tr><th>Tedarikçi</th><th>Kategori</th><th>Risk</th><th>Onay</th><th>Belge</th><th>Puan</th><th>Aksiyon</th><th>İşlem</th></tr></thead><tbody id="supplier-rows"><tr><td colspan="8" class="empty-row">Kayıt yok</td></tr></tbody></table></div></div>
+    </div>
+
+    <!-- ── YETKİNLİK MATRİSİ ── -->
+    <div id="panel-competency" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">Yetkinlik Matrisi</div><div class="page-sub">Çalışan eğitimleri, yetkinlik seviyesi, değerlendirme ve yeniden eğitim takibi</div></div>
+      </div>
+      <div class="card module-intro"><div class="card-title">Beceri ve kültür yönetimi</div><p>Bu alan, eğitim kayıtlarını yalnızca listelemek yerine çalışanın hangi süreçte hangi seviyede yetkin olduğunu gösterir.</p></div>
+      <div class="card">
+        <div class="card-title">Yeni yetkinlik kaydı</div>
+        <div class="grid3">
+          <div class="fg"><label>Çalışan</label><input id="comp-person" placeholder="Ad Soyad"></div>
+          <div class="fg"><label>Departman / Rol</label><input id="comp-role" placeholder="Üretim Operatörü / Kalite Uzmanı"></div>
+          <div class="fg"><label>Eğitim / Yetkinlik</label><input id="comp-topic" placeholder="GMP, HACCP, Cam kırılma, KK kontrol"></div>
+          <div class="fg"><label>Seviye</label><select id="comp-level"><option>Başlangıç</option><option>Gözetimli</option><option>Yetkin</option><option>Eğitici</option></select></div>
+          <div class="fg"><label>Değerlendirme Sonucu</label><select id="comp-result"><option>Uygun</option><option>Tekrar Eğitim Gerekli</option><option>Değerlendirme Bekliyor</option></select></div>
+          <div class="fg"><label>Değerlendirme Tarihi</label><input type="date" id="competency-date"></div>
+          <div class="fg"><label>Yenileme / Termin</label><input type="date" id="competency-due"></div>
+          <div class="fg"><label>Değerlendiren</label><input id="comp-evaluator" placeholder="Kalite / İK"></div>
+          <div class="fg"><label>Durum</label><select id="comp-status"><option>Geçerli</option><option>Yenileme Yaklaşıyor</option><option>Eksik</option><option>Pasif</option></select></div>
+        </div>
+        <div class="fg" style="margin-top:10px"><label>Not</label><textarea id="comp-note" placeholder="Gözlem, sınav sonucu, pratik uygulama notu..."></textarea></div>
+        <div class="actions"><button class="btn btn-accent" onclick="saveCompetencyRecord()">Yetkinlik Kaydet</button></div>
+      </div>
+      <div class="card"><div class="card-title">Yetkinlik kayıtları</div><div class="tw"><table><thead><tr><th>Çalışan</th><th>Rol</th><th>Yetkinlik</th><th>Seviye</th><th>Sonuç</th><th>Termin</th><th>Durum</th><th>İşlem</th></tr></thead><tbody id="competency-rows"><tr><td colspan="8" class="empty-row">Kayıt yok</td></tr></tbody></table></div></div>
+    </div>
+
+    <!-- ── FMEA / SPC / PROCESS MINING ── -->
+    <div id="panel-advanced" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">FMEA / SPC ve Process Mining Hazırlığı</div><div class="page-sub">Risk önceliklendirme, proses yeterlilik takibi ve veri entegrasyonu hazırlığı</div></div>
+      </div>
+      <div class="card module-intro"><div class="card-title">FMEA, SPC ve süreç madenciliği entegrasyonu</div><p>Bu alan statik demo içinde FMEA RPN hesaplama, SPC Cpk takibi ve process mining entegrasyon durumunu gösterir. Gerçek zamanlı üretim verisi, event log ve otomatik süreç madenciliği Supabase/backend aşamasında tamamlanacaktır.</p></div>
+      <div id="advanced-summary"></div>
+      <div class="card">
+        <div class="card-title">Yeni FMEA / SPC kaydı</div>
+        <div class="grid4">
+          <div class="fg"><label>Süreç / Hat</label><input id="adv-process" placeholder="Dolum hattı / Kapak kapama"></div>
+          <div class="fg"><label>Hata Türü</label><input id="adv-failure" placeholder="Vakum düşük / Etiket kayması"></div>
+          <div class="fg"><label>Şiddet (S)</label><input type="number" id="adv-severity" min="1" max="10" value="5"></div>
+          <div class="fg"><label>Olasılık (O)</label><input type="number" id="adv-occurrence" min="1" max="10" value="4"></div>
+          <div class="fg"><label>Saptanabilirlik (D)</label><input type="number" id="adv-detection" min="1" max="10" value="4"></div>
+          <div class="fg"><label>SPC Parametresi</label><input id="adv-metric" placeholder="pH / Brix / Net ağırlık / Vakum"></div>
+          <div class="fg"><label>Cpk</label><input type="number" step="0.01" id="adv-cpk" placeholder="1.28"></div>
+          <div class="fg"><label>Process Mining</label><select id="adv-mining-status"><option>Supabase’de yapılacak</option><option>Veri bağlantısı bekliyor</option><option>Event log taslağı hazır</option><option>Demo analiz</option></select></div>
+          <div class="fg"><label>Sorumlu</label><input id="adv-owner" placeholder="Kalite / Üretim / Bakım"></div>
+          <div class="fg"><label>Tarih</label><input type="date" id="advanced-date"></div>
+        </div>
+        <div class="fg" style="margin-top:10px"><label>Aksiyon / Not</label><textarea id="adv-action" placeholder="Kontrol frekansı artırılacak, numune sayısı güncellenecek, kök neden DÖF'e bağlanacak..."></textarea></div>
+        <div class="actions"><button class="btn btn-accent" onclick="saveAdvancedAnalysisRecord()">FMEA / SPC Kaydet</button></div>
+      </div>
+      <div class="card"><div class="card-title">FMEA / SPC kayıtları</div><div class="tw"><table><thead><tr><th>Süreç</th><th>Hata Türü</th><th>S/O/D</th><th>RPN</th><th>SPC</th><th>Cpk</th><th>Öncelik</th><th>Mining</th><th>İşlem</th></tr></thead><tbody id="advanced-rows"><tr><td colspan="9" class="empty-row">Kayıt yok</td></tr></tbody></table></div></div>
+    </div>
+
+    <!-- ── KPI & TREND ── -->
+    <div id="panel-kpi" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">KPI & Trend Analiz Merkezi</div><div class="page-sub">DÖF kapanma, şikayet, uygunsuzluk, fire ve doküman göstergeleri</div></div>
+      </div>
+      <div class="card kpi-filter-card">
+        <div class="card-title">Analiz Filtreleri</div>
+        <div class="grid4">
+          <div class="fg"><label>Başlangıç</label><input type="date" id="kpi-date-from" onchange="renderKpiPanel()"></div>
+          <div class="fg"><label>Bitiş</label><input type="date" id="kpi-date-to" onchange="renderKpiPanel()"></div>
+          <div class="fg"><label>Bölüm</label><select id="kpi-dept-filter" onchange="renderKpiPanel()"><option value="">Tüm Bölümler</option></select></div>
+          <div class="fg"><label>Gösterim</label><select id="kpi-view-filter" onchange="renderKpiPanel()"><option value="all">Tüm KPI</option><option value="dof">DÖF Odaklı</option><option value="qc">KK Odaklı</option><option value="audit">Tetkik Odaklı</option></select></div>
+        </div>
+      </div>
+      <div class="metrics module-metrics" id="kpi-metrics"></div>
+      <div class="grid2">
+        <div class="card"><div class="card-title">Pareto: DÖF kaynakları</div><div id="kpi-pareto"></div></div>
+        <div class="card"><div class="card-title">Aksiyon isteyen alanlar</div><div id="kpi-actions"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-title">Aylık DÖF / Şikayet / KK Trendi</div><canvas id="kpi-trend-chart" height="145"></canvas></div>
+        <div class="card"><div class="card-title">Bölüm Bazlı Uygunsuzluk</div><div id="kpi-dept-breakdown"></div></div>
+      </div>
+      <div class="card"><div class="card-title">Aylık kalite özeti</div><div id="kpi-summary" class="ai-out" style="display:block"></div></div>
+    </div>
+
+    <!-- ── EĞİTİM & İYİLEŞTİRME ── -->
+    <div id="panel-improvement" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">Eğitim & Sürekli İyileştirme</div><div class="page-sub">Eğitim kayıtları, CIP projeleri ve çapraz fonksiyonlu ekip takibi</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Yeni eğitim / iyileştirme kaydı</div>
+        <div class="grid3">
+          <div class="fg"><label>Tip</label><select id="imp-type"><option>Eğitim</option><option>İyileştirme Projesi</option><option>Çapraz Fonksiyonlu Ekip</option><option>Süreç Haritalama</option></select></div>
+          <div class="fg"><label>Başlık</label><input id="imp-title" placeholder="Cam kırılma farkındalık eğitimi"></div>
+          <div class="fg"><label>Sorumlu</label><input id="imp-owner" placeholder="Kalite / Üretim"></div>
+          <div class="fg"><label>Termin</label><input type="date" id="imp-due"></div>
+          <div class="fg"><label>Durum</label><select id="imp-status"><option>Planlandı</option><option>Devam Ediyor</option><option>Tamamlandı</option><option>Gecikti</option></select></div>
+          <div class="fg"><label>Etki</label><input id="imp-impact" placeholder="Fire azaltma, şikayet düşürme..."></div>
+        </div>
+        <div class="fg" style="margin-top:10px"><label>Açıklama</label><textarea id="imp-note" placeholder="Eğitim veya iyileştirme detayını yazın..."></textarea></div>
+        <div class="actions"><button class="btn btn-accent" onclick="saveImprovementRecord()">Kaydet</button></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Eğitim ve iyileştirme kayıtları</div>
+        <div class="tw"><table><thead><tr><th>Tip</th><th>Başlık</th><th>Sorumlu</th><th>Termin</th><th>Durum</th><th>Etki</th><th>İşlem</th></tr></thead><tbody id="imp-rows"><tr><td colspan="7" class="empty-row">Kayıt yok</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ── AI ASISTAN ── -->
+    <div id="panel-ai" class="panel">
+      <div class="page-header">
+        <div><div class="page-title">AI Asistan</div><div class="page-sub">Demo analiz varsayılan; gerçek AI bağlantısı üst bardaki bağlantı ayarlarından açılır</div></div>
+      </div>
+      <div class="card" id="ai-key-warn" style="display:none;border-color:rgba(255,156,58,.3)">
+        <div style="display:flex;align-items:center;gap:10px;color:var(--orange);font-size:13px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex-shrink:0"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span id="ai-mode-warning-text">Gerçek AI bağlantısı eksik.</span> <button class="btn btn-ghost btn-sm" onclick="openApiModal()" style="margin-left:4px">Bağlantı Ayarları</button>
+        </div>
+      </div>
+      <div class="card ai-process-card">
+        <div class="card-title">3 basit adımda AI destekli süreç</div>
+        <div class="ai-process-grid">
+          <div class="ai-process-step"><span>1</span><strong>Tanımla</strong><p>Ele almak istediğiniz uygunsuzluğu, şikayeti, riski veya fırsatı sisteme girin.</p></div>
+          <div class="ai-process-step"><span>2</span><strong>Oluştur & Onayla</strong><p>Yapay zekâ 5 Neden analizi, kök neden ve 5W2H aksiyon planı taslağı önersin.</p></div>
+          <div class="ai-process-step"><span>3</span><strong>Yönet</strong><p>Görevleri sorumlu kişilere atayın, terminleri izleyin ve ilerlemeyi dashboard/zaman çizelgesi üzerinden takip edin.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Serbest AI Danışma</div>
+        <div class="fg" style="margin-bottom:10px">
+          <label>Sorun ya da uygunsuzluk açıklaması</label>
+          <textarea id="ai-main-input" placeholder="ör. Konserve bamya partisinde cam kırığı tespit edildi, 3 müşteri şikayeti geldi. 500 ton etkilenmiş olabilir..." style="min-height:100px"></textarea>
+        </div>
+        <div class="grid2" style="margin-bottom:12px">
+          <div class="fg"><label>Ürün / Sektör</label><input type="text" id="ai-sektor" placeholder="ör. Konserve sebze, turşu..."></div>
+          <div class="fg"><label>Analiz Türü</label>
+            <select id="ai-tip">
+              <option value="full">Tam analiz (5N + 5W2H aksiyon)</option>
+              <option value="haccp">HACCP risk değerlendirmesi</option>
+              <option value="iso">ISO 9001 / FSSC 22000 uyumu</option>
+              <option value="tedarik">Tedarikçi red mektubu</option>
+              <option value="egitim">Eğitim içeriği oluştur</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-accent" onclick="runMainAI()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          Analiz Et
+        </button>
+        <div id="ai-main-out"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">AI Yetenekleri — Bu projede nerede kullanılıyor?</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px">
+          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px">
+            <div style="color:var(--accent);font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">DÖF Formu</div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.6">5 Neden alanlarını otomatik doldurur. Uygunsuzluk açıklamasından kök neden çıkarır.</div>
+          </div>
+          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px">
+            <div style="color:var(--accent);font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Şikayet</div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.6">Müşteriye gönderilecek profesyonel yanıt mektubu taslağı oluşturur.</div>
+          </div>
+          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px">
+            <div style="color:var(--accent);font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Fire Analizi</div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.6">Kayıtlı fire verilerini analiz eder, hangi hat/ürün dikkat ister söyler.</div>
+          </div>
+          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px">
+            <div style="color:var(--accent);font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">AI Asistan</div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.6">HACCP, ISO 9001, FSSC 22000 perspektifinden serbest danışma sunar.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- DÖF DETAIL MODAL -->
+<div class="modal-overlay" id="dof-detail-modal">
+  <div class="modal modal-xl">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:10px">
+      <div>
+        <div class="modal-title" id="dof-detail-title">DÖF Detayı</div>
+        <div class="modal-sub" id="dof-detail-sub">Kayıt özeti, onay akışı, kanıtlar ve audit trail.</div>
+      </div>
+      <div class="modal-head-actions">
+        <button class="btn btn-accent btn-sm" id="dof-detail-pdf-btn" type="button">PDF İndir</button>
+        <button class="btn btn-ghost btn-sm" onclick="closeDofDetail()">Kapat</button>
+      </div>
+    </div>
+    <div id="dof-detail-body"></div>
+  </div>
+</div>
+
+
+<!-- USER / ROLE ADMIN MODAL -->
+<div class="modal-overlay" id="role-admin-modal">
+  <div class="modal modal-wide">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:10px">
+      <div>
+        <div class="modal-title">Firma & Yetki Yönetimi</div>
+        <div class="modal-sub">Çok firmalı yapı: Platform Admin yalnızca firma oluşturur, firma yöneticisi atar ve gerekirse firmayı komple siler. Firma içi roller ve kalite operasyonları Firma Yöneticisi tarafından yönetilir. Canlı sistemde bu yapı Supabase companies + company_members + RLS politikalarına taşınır.</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="closeRoleAdminModal()">Kapat</button>
+    </div>
+    <div class="settings-note settings-note-ok" style="margin-bottom:14px">
+      <strong>Yetki ayrımı:</strong> Platform Admin firma ve Firma Yöneticisi seviyesini yönetir. Operatör, Kalite Uzmanı ve Kalite Müdürü gibi firma içi roller Platform Admin panelinden oluşturulmaz; bu roller firmanın kendi yöneticisi tarafından yönetilir.
+    </div>
+    <div class="role-hierarchy-grid" style="margin-bottom:14px">
+      <div><strong>Platform Admin</strong><span>Uygulama sahibi / en üst rol</span></div>
+      <div><strong>Firma Yöneticisi</strong><span>Firma içi üst rol</span></div>
+      <div><strong>Kalite Müdürü</strong><span>Kapatma ve onay</span></div>
+      <div><strong>Kalite Uzmanı</strong><span>İnceleme ve aksiyon</span></div>
+      <div><strong>Operatör</strong><span>DÖF açma ve kanıt</span></div>
+    </div>
+    <div id="company-management-tools" class="company-management-tools"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Kullanıcı</th><th>E-posta</th><th>Firma</th><th>Rol</th><th>Kapsam / Açıklama</th><th>İşlem</th></tr></thead>
+        <tbody id="role-admin-rows"><tr><td colspan="6" class="empty-row">Kullanıcı bulunamadı</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- COMPANY ADMIN CREDENTIAL MAIL DRAFT MODAL -->
+<div class="modal-overlay" id="credential-draft-modal">
+  <div class="modal modal-wide credential-draft-modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Firma Yöneticisi Mail Taslağı</div>
+        <div class="modal-sub">Gerçek mail gönderilmez. Bu içerik kişisel e-postaya manuel gönderilmek üzere hazırlanır.</div>
+        <div class="mini-help" id="credential-draft-meta"></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="closeCredentialDraftModal()">Kapat</button>
+    </div>
+    <input type="hidden" id="credential-draft-active-id">
+    <div class="grid2">
+      <div class="fg"><label>Alıcı kişisel e-posta</label><input id="credential-draft-recipient" readonly></div>
+      <div class="fg"><label>Konu</label><input id="credential-draft-subject" readonly></div>
+    </div>
+    <div class="fg" style="margin-top:10px"><label>Mail içeriği</label><textarea id="credential-draft-body" class="credential-draft-body" readonly></textarea></div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="closeCredentialDraftModal()">Kapat</button>
+      <button class="btn btn-accent" onclick="copyOpenCredentialDraft()">Taslağı Kopyala</button>
+    </div>
+  </div>
+</div>
+
+<!-- FORCED FIRST LOGIN PASSWORD CHANGE MODAL -->
+<div class="modal-overlay" id="forced-password-modal">
+  <div class="modal forced-password-modal">
+    <div class="modal-title">İlk girişte şifre değiştir</div>
+    <div class="modal-sub">Bu hesap geçici şifreyle oluşturuldu. Sisteme devam etmek için yeni şifre belirlenmelidir.</div>
+    <div class="settings-note settings-note-ok" style="margin-bottom:12px">
+      Giriş hesabı: <strong id="forced-password-user"></strong>
+    </div>
+    <div class="login-error" id="forced-password-error" role="alert" aria-live="polite"></div>
+    <div class="fg" style="margin-bottom:10px"><label>Mevcut geçici şifre</label><input type="password" id="forced-current-password" autocomplete="current-password"></div>
+    <div class="fg" style="margin-bottom:10px"><label>Yeni şifre</label><input type="password" id="forced-new-password" autocomplete="new-password" placeholder="En az 8 karakter"></div>
+    <div class="fg" style="margin-bottom:14px"><label>Yeni şifre tekrar</label><input type="password" id="forced-new-password2" autocomplete="new-password"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="logoutApp()">Çıkış Yap</button>
+      <button class="btn btn-accent" onclick="completeForcedPasswordChange()">Şifreyi Değiştir ve Devam Et</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONNECTION / API SETTINGS MODAL -->
+<div class="modal-overlay" id="api-modal">
+  <div class="modal modal-wide">
+    <div class="modal-title">Bağlantı ve API Ayarları</div>
+    <div class="modal-sub">
+      Varsayılan kullanım <strong>Demo Akıllı Analiz</strong> modudur; sunucu ve API key gerekmez. Gerçek yapay zeka istersen burada bağlantı modunu değiştirebilirsin.
+    </div>
+
+    <div class="fg" style="margin-bottom:12px">
+      <label>Çalışma Modu</label>
+      <select id="ai-mode-select" onchange="syncAISettingsUI()">
+        <option value="demo">Demo Akıllı Analiz — ücretsiz / sunucusuz</option>
+        <option value="local">Kendi API Key'im — gerçek AI / test modu</option>
+        <option value="proxy">Backend Proxy — gerçek sistem / güvenli mod</option>
+      </select>
+    </div>
+
+    <div class="settings-note settings-note-ok" id="ai-demo-note">
+      Demo modda sistem gerçek API'ye gitmez; kalite kayıtlarına göre kural tabanlı analiz üretir. GitHub Pages üzerinde doğrudan çalışır.
+    </div>
+
+    <div class="settings-block" id="ai-provider-block">
+      <div class="fg" style="margin-bottom:12px">
+        <label>Gerçek AI Sağlayıcı</label>
+        <select id="ai-provider-select">
+          <option value="openai">OpenAI</option>
+          <option value="gemini">Gemini</option>
+          <option value="anthropic">Claude / Anthropic</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="settings-block" id="ai-local-block">
+      <div class="settings-note">
+        Bu mod öğrenci demosu ve kişisel test içindir. API key tarayıcıda saklanır; halka açık gerçek ürün için önerilmez. Gerçek ürün için Backend Proxy modu kullanılmalıdır.
+      </div>
+      <div class="fg" style="margin-bottom:12px">
+        <label>API Key</label>
+        <input type="password" id="ai-local-key-input" placeholder="OpenAI / Gemini / Claude API key">
+        <div style="font-size:11px;color:var(--text3);margin-top:6px;line-height:1.5" id="ai-local-key-hint">
+          Bu alanı sadece gerçek AI test etmek istediğinde doldur. Boş bırakırsan kayıtlı anahtar korunur.
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="clearLocalApiKey()" type="button">Kayıtlı API Key'i Sil</button>
+    </div>
+
+    <div class="settings-block" id="ai-proxy-block">
+      <div class="settings-note">
+        Bu en doğru canlı ürün yapısıdır. API key backend tarafındaki <code>.env</code> dosyasında saklanır; kullanıcı anahtar görmez.
+      </div>
+      <div class="fg" style="margin-bottom:16px">
+        <label>Backend Proxy Endpoint</label>
+        <input type="text" id="ai-proxy-url-input" placeholder="/api/ai">
+        <div style="font-size:11px;color:var(--text3);margin-top:6px;line-height:1.5">
+          Aynı sunucuda çalışıyorsa <code>/api/ai</code> bırak. Backend ayrı yerdeyse örn. <code>https://qms-pro-api.onrender.com/api/ai</code> yaz.
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px">
+      <button class="btn btn-ghost" onclick="closeApiModal()">İptal</button>
+      <button class="btn btn-accent" onclick="saveAISettings()">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- PUBLIC COMPANY SETUP REQUEST MODAL -->
+<div class="modal-overlay" id="setup-request-modal">
+  <div class="modal modal-wide setup-request-modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title">Firma Kurulum Başvurusu</div>
+        <div class="modal-sub">Başvuru admin panelindeki Kurulum Bekleyen alanına düşer. Bu demo sürümde veri tarayıcıda saklanır.</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="closeSetupRequestModal()">Kapat</button>
+    </div>
+    <div class="grid2">
+      <div class="fg"><label>Firma Adı</label><input id="setup-company-name" placeholder="Örn. Ege Organik Gıda"></div>
+      <div class="fg"><label>Yetkili Ad Soyad</label><input id="setup-contact-name" placeholder="Firma yetkilisi"></div>
+      <div class="fg"><label>Yetkili kişisel e-posta</label><input type="email" id="setup-email" placeholder="yetkili@firma.com"></div>
+      <div class="fg"><label>Sektör</label><input id="setup-sector" placeholder="Konserve / süt ürünleri / paketleme..."></div>
+      <div class="fg"><label>Plan</label><select id="setup-plan"><option>Trial</option><option>Demo</option><option>Standart</option><option>Kurumsal</option></select></div>
+      <div class="fg"><label>Öncelikli İhtiyaç</label><select id="setup-need"><option>DÖF / CAPA</option><option>İç Tetkik</option><option>Kalite Kontrol</option><option>Doküman Yönetimi</option><option>Hepsi</option></select></div>
+    </div>
+    <div class="fg" style="margin-top:10px"><label>Not</label><textarea id="setup-note" placeholder="Firma hangi kalite süreçlerini kullanmak istiyor?"></textarea></div>
+    <div class="actions">
+      <button class="btn btn-ghost" onclick="closeSetupRequestModal()">İptal</button>
+      <button class="btn btn-accent" onclick="submitSetupRequest()">Başvuruyu Gönder</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="./components/ui.js"></script>
+<script src="./data/demoData.js"></script>
+<script src="./services/aiService.js"></script>
+<script src="./js/core/appState.js"></script>
+<script src="./js/core/appLifecycle.js"></script>
+<script src="./js/core/auth.js"></script>
+<script src="./js/core/stateReset.js"></script>
+<script src="./js/core/localRoleHelpers.js"></script>
+<script src="./js/features/aiActions.js"></script>
+<script src="./js/features/stockWasteComplaints.js"></script>
+<script src="./js/features/dofWorkflow.js"></script>
+<script src="./js/features/dashboardExport.js"></script>
+<script src="./js/modules/platformAdmin.js"></script>
+<script src="./js/modules/qualityModules.js"></script>
+<script src="./js/modules/platformRequests.js"></script>
+<script src="./js/modules/kpiAnalytics.js"></script>
+<script src="./js/modules/qualityGovernance.js"></script>
+<script src="./js/modules/qualityScopeModules.js"></script>
+<script src="./js/modules/advancedQualityTools.js"></script>
+<script src="./js/modules/pdfGenerator.js"></script>
+<script src="./js/modules/mobilePolish.js"></script>
+<script src="./js/modules/bootstrap.js"></script>
+</body>
+</html>
