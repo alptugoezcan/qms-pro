@@ -1,103 +1,108 @@
-# QMS Pro — Gıda Kalite Yönetim Sistemi
+# QMS Pro — Food Quality Management System
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2ea44f?style=for-the-badge)](https://alptugoezcan.github.io/qms-pro/)
+> For detailed technical architecture and Supabase migration preparation, see: `ARCHITECTURE.md`
 
-Detaylı teknik yapı ve Supabase geçiş hazırlığı için: `ARCHITECTURE.md`
+AI-powered, single-page, multi-company food quality operations dashboard.
 
-AI destekli, tek sayfada çalışan, çok firmalı gıda kalite operasyon paneli.
-
-DÖF/CAPA · Şikayet Yönetimi · Stok Takibi · Fire Analizi · Kavanoz Kırılma PPM · Sorumluluk Matrisi · Tedarikçi Risk · Yetkinlik Matrisi · FMEA/SPC · Demo AI / API Key / Backend Proxy
+CAR/CAPA · Complaint Management · Stock Tracking · Waste Analysis · Jar Breakage PPM · Responsibility Matrix · Supplier Risk · Competency Matrix · FMEA/SPC · Demo AI / API Key / Backend Proxy
 
 ---
 
-## Canlı Demo
+## Credits
 
-Demo giriş bilgileri ve roller:
+QMS Pro was developed collaboratively by **Alptuğ Yakup Özcan** and **İncinur Zeynep Kocabaşa**.
+
+---
+
+## Live Demo
+
+Demo login credentials and roles:
 
 ```text
-Operatör: operator@qmspro.demo / operator123
-Kalite Uzmanı: quality@qmspro.demo / demo123
-Kalite Müdürü: manager@qmspro.demo / mudur123
-Firma Yöneticisi: company.admin@qmspro.demo / firma123
-Platform Admin / Sistem Sahibi: admin@qmspro.demo / admin2026
+Operator:          operator@qmspro.demo  / operator123
+Quality Specialist: quality@qmspro.demo  / demo123
+Quality Manager:   manager@qmspro.demo  / mudur123
+Company Admin:     company.admin@qmspro.demo / firma123
+Platform Admin / System Owner: admin@qmspro.demo / admin2026
 ```
 
-Demo modu sayesinde arayüz, kayıt akışları ve akıllı analiz özellikleri API anahtarı olmadan incelenebilir. Gerçek yapay zeka istenirse üst bardaki Bağlantı ve API Ayarları bölümünden Kendi API Key moduna veya Backend Proxy moduna geçilebilir.
+Demo mode allows you to explore the interface, record flows, and intelligent analysis features without an API key. To use real AI, switch to **Own API Key** mode or **Backend Proxy** mode from the Connection & API Settings section in the top bar.
 
-Çok firmalı demo akışı:
+Multi-company demo flow:
 
 ```text
-Platform Admin: tüm firmaları görür, yeni firma oluşturur, aktif firma seçer; DÖF kapatma/değiştirme gibi firma içi kalite operasyonları yapmaz.
-Firma Yöneticisi: sadece kendi firmasındaki kullanıcıları ve rolleri yönetir.
-Kalite rolleri: sadece kendi firma çalışma alanındaki kalite kayıtlarını görür.
-Yeni firma oluşturan kullanıcı: otomatik Firma Yöneticisi olur.
+Platform Admin:    Sees all companies, creates new companies, selects active company;
+                   does not perform company-level quality operations such as closing or editing CARs.
+Company Admin:     Manages only users and roles within their own company.
+Quality roles:     See only quality records within their own company's workspace.
+User who creates a new company: automatically becomes the Company Admin.
 ```
 
 ---
 
-## Öne Çıkan Özellikler
+## Key Features
 
-| Modül | Açıklama | AI Desteği |
+| Module | Description | AI Support |
 |---|---|---|
-| DÖF / CAPA | FR-07 dijital form, 5 Neden analizi | AI ile otomatik doldurma + aksiyon önerisi |
-| Şikayet | F/B/K kategorili müşteri kayıtları | Profesyonel yanıt mektubu taslağı |
-| Stok | Giriş/çıkış takibi, kritik uyarı | Kritik düşünce tedarikçi e-postası |
-| Fire | Hat ve ürün bazlı grafik analizi | %5 aşımında otomatik DÖF önerisi |
-| Kavanoz | PPM hesabı, kırılma noktası dağılımı | Tekrarlayan patern tespit uyarısı |
-| Sorumluluk Matrisi | Süreç sahibi, destek rol, karar yetkisi ve gözden geçirme takibi | Kural bazlı kapsam/KPI görünümü |
-| Tedarikçi Risk | Tedarikçi puanı, risk seviyesi, belge durumu ve aksiyon takibi | Riskli tedarikçileri dashboard’da öne çıkarma |
-| Yetkinlik Matrisi | Çalışan eğitim/yetkinlik seviyesi, değerlendirme ve yenileme takibi | Eğitim eksiklerini görünür kılma |
-| FMEA / SPC | RPN, Cpk, proses riski ve process mining hazırlık durumu | Gelişmiş analizleri demo düzeyinde göstermek |
-| AI Asistan | Serbest kalite danışma paneli | HACCP, ISO 9001, FSSC 22000, eğitim |
+| CAR / CAPA | FR-07 digital form, 5-Why analysis | Auto-fill + action suggestion via AI |
+| Complaints | Customer records categorized as F/B/C | Professional response letter draft |
+| Stock | Inbound/outbound tracking, critical alerts | Critical stock supplier email generation |
+| Waste | Line and product-based chart analysis | Auto CAR suggestion when exceeding 5% |
+| Jar Breakage | PPM calculation, breakage point distribution | Repeating pattern detection alert |
+| Responsibility Matrix | Process owner, support role, decision authority, and review tracking | Rule-based scope/KPI view |
+| Supplier Risk | Supplier score, risk level, document status, and action tracking | Highlighting risky suppliers on dashboard |
+| Competency Matrix | Employee training/competency levels, assessment and renewal tracking | Making training gaps visible |
+| FMEA / SPC | RPN, Cpk, process risk, and process mining readiness | Advanced analyses shown at demo level |
+| AI Assistant | Free-form quality advisory panel | HACCP, ISO 9001, FSSC 22000, training |
 
 ---
 
-## Güvenlik Durumu
+## Security Status
 
-Frontend login artık boş e-posta ile geçilemez. Kullanıcılar yeni hesap oluşturabilir, şifreleri düz metin yerine SHA-256 hash ile karşılaştırılır, 5 hatalı denemeden sonra 1 dakika kilitlenir ve oturum 4 saat sonra düşer.
+The frontend login can no longer be bypassed with an empty email. Users can create new accounts; passwords are compared using SHA-256 hashing instead of plain text; accounts are locked for 1 minute after 5 failed attempts, and sessions expire after 4 hours.
 
-Bu sürümde çok firmalı demo mimarisi vardır: Platform Admin birden fazla firma/çalışma alanı oluşturabilir; Firma Yöneticisi yalnızca kendi firmasındaki kullanıcıları ve kalite süreçlerini yönetir. DÖF, şikayet, stok, fire ve kavanoz kayıtları firma çalışma alanına göre ayrı localStorage anahtarında tutulur; farklı firmalar birbirinin demo verisini görmez.
+This version includes a multi-company demo architecture: Platform Admin can create multiple companies/workspaces; Company Admin manages only the users and quality processes within their own company. CAR, complaint, stock, waste, and jar breakage records are stored under separate localStorage keys per company workspace, so different companies cannot see each other's demo data.
 
-Rol bazlı yetki sistemi eklenmiştir: Operatör DÖF açabilir ve kendi açık kayıtlarını düzenleyebilir; Kalite Uzmanı inceleme, aksiyon ve etkinlik kontrolünü yönetebilir; Kalite Müdürü DÖF kapatabilir/iptal edebilir; Firma Yöneticisi kendi firmasının kullanıcı rollerini ve kalite işlerini yönetir; Platform Admin / Sistem Sahibi uygulama geneli en üst roldür fakat firma içi DÖF kapatma, iptal etme, yeniden açma veya düzenleme işlemlerini yapamaz. Mevcut firmaya katılan yeni hesap Operatör rolüyle başlar; yeni firma oluşturan ilk kullanıcı Firma Yöneticisi olur.
+A role-based authorization system has been implemented: Operator can open CARs and edit their own open records; Quality Specialist can manage reviews, actions, and effectiveness checks; Quality Manager can close/cancel CARs; Company Admin manages users roles and quality operations within their own company; Platform Admin / System Owner is the top-level platform role but cannot close, cancel, reopen, or edit company-level CARs. New accounts joining an existing company start with the Operator role; the first user who creates a new company becomes the Company Admin.
 
-GitHub Pages statik hosting olduğu için bu hesap sistemi local/demo düzeyindedir: kayıtlar kullanıcının kendi cihazındaki tarayıcıda saklanır ve başka cihaza otomatik taşınmaz. Gerçek kurumsal kullanımda kullanıcı doğrulama ve veri saklama Firebase Auth, Supabase Auth veya backend + database tarafına taşınmalıdır.
+Since GitHub Pages is static hosting, this account system is local/demo-level: records are stored in the user's own browser and do not automatically transfer to other devices. For real enterprise use, user authentication and data storage should be moved to Firebase Auth, Supabase Auth, or a backend + database solution.
 
 ---
 
-## Supabase'e Bırakılan Canlı Sistem İşleri
+## Tasks Left for Live Supabase System
 
-Bu zip içinde yapılabilen kısımlar statik demo olarak eklendi: sorumluluk matrisi, tedarikçi risk kayıtları, yetkinlik matrisi, dashboard kapsam kartı ve demo veri seti.
+The portions achievable within this zip have been added as a static demo: responsibility matrix, supplier risk records, competency matrix, dashboard scope card, and demo dataset.
 
-Canlı SaaS aşamasında Supabase tarafında yapılacak ana işler:
+For the live SaaS phase, the main tasks to be done on the Supabase side:
 
 ```text
-Supabase Auth: gerçek kullanıcı hesabı, davet ve şifre yenileme
-Supabase Database: DÖF, şikayet, doküman, tedarikçi, yetkinlik ve audit tabloları
-RLS: her firma yalnızca kendi kayıtlarını görebilsin
-Supabase Storage: PDF/Word/fotoğraf kanıt dosyaları gerçek dosya olarak saklansın
-Edge Functions: mail bildirimleri, onboarding daveti ve güvenli AI proxy
-Immutable audit log: silinmeyen/değiştirilemeyen işlem geçmişi
+Supabase Auth:     Real user accounts, invitations, and password reset
+Supabase Database: CAR, complaint, document, supplier, competency, and audit tables
+RLS:               Each company can only see its own records
+Supabase Storage:  PDF/Word/photo evidence files stored as real files
+Edge Functions:    Email notifications, onboarding invitations, and secure AI proxy
+Immutable audit log: Non-deletable/non-modifiable operation history
 ```
 
 ---
 
-## AI Çalışma Modları
+## AI Modes
 
-Bu sürümde AI sistemi üç modla çalışır:
+In this version, the AI system operates in three modes:
 
 ```text
-Demo Akıllı Analiz      → API key gerekmez, sunucusuz çalışır.
-Kendi API Key'im       → Öğrenci demosu/test için gerçek AI kullanır.
-Backend Proxy          → Gerçek ürün için önerilen güvenli yapı.
+Demo Smart Analysis  → No API key required, runs serverlessly.
+Own API Key          → Uses real AI for student demos/testing.
+Backend Proxy        → Recommended secure setup for real products.
 ```
 
-Varsayılan mod Demo Akıllı Analizdir. Bu modda sistem gerçek API'ye gitmez; kalite kayıtlarına göre kural tabanlı analiz üretir ve GitHub Pages üzerinde çalışır.
+The default mode is **Demo Smart Analysis**. In this mode, the system does not call the real API; it produces rule-based analysis based on quality records and runs on GitHub Pages.
 
-Kendi API Key'im modu öğrencinin veya geliştiricinin gerçek OpenAI / Gemini / Claude denemesi yapması içindir. API key tarayıcıda saklandığı için halka açık gerçek ürün yaklaşımı değildir.
+**Own API Key** mode is for students or developers to test real OpenAI / Gemini / Claude calls. Since the API key is stored in the browser, this is not an approach suitable for public production products.
 
-Backend Proxy modu gerçek sistem için önerilir. Bu modda vendor API anahtarları frontend'de tutulmaz. Tarayıcı yalnızca backend proxy endpoint'ine prompt gönderir. Gerçek anahtarlar backend tarafındaki `.env` dosyasında saklanır.
+**Backend Proxy** mode is recommended for real systems. In this mode, vendor API keys are not held in the frontend. The browser only sends prompts to the backend proxy endpoint. Real keys are stored in the backend's `.env` file.
 
-Desteklenen sağlayıcılar:
+Supported providers:
 
 ```text
 anthropic → Claude / Anthropic
@@ -105,29 +110,29 @@ openai    → OpenAI
 gemini    → Gemini
 ```
 
-Üst bardaki Bağlantı ve API Ayarları bölümünden çalışma modu ve sağlayıcı seçilir. Backend proxy aynı sunucudaysa varsayılan endpoint şu kalabilir:
+The working mode and provider are selected from the Connection & API Settings section in the top bar. If the backend is on the same server, the default endpoint can remain:
 
 ```text
 /api/ai
 ```
 
-Backend ayrı bir sunucudaysa örnek:
+If the backend is on a separate server, for example:
 
 ```text
-https://senin-backend-adresin.com/api/ai
+https://your-backend-address.com/api/ai
 ```
 
-## Lokal Backend ile Çalıştırma
+## Running with Local Backend
 
-Windows için en kolay yol:
+Easiest way on Windows:
 
 ```text
-start_backend_windows.bat dosyasına çift tıkla
+Double-click start_backend_windows.bat
 ```
 
-İlk açılışta `.env` dosyasını oluşturur. `server/.env` içine API anahtarını yazıp tekrar çalıştır.
+On first launch it creates the `.env` file. Write your API key into `server/.env` and run it again.
 
-Terminal ile çalıştırmak istersen:
+To run via terminal:
 
 ```bash
 cd server
@@ -136,13 +141,13 @@ npm install
 npm start
 ```
 
-Sonra tarayıcıda aç:
+Then open in your browser:
 
 ```text
 http://localhost:8787
 ```
 
-`.env` içine sadece kullanacağın sağlayıcının anahtarını yazman yeterli:
+In `.env`, you only need to write the key for the provider you'll use:
 
 ```text
 ANTHROPIC_API_KEY=...
@@ -154,7 +159,7 @@ GEMINI_API_KEY=...
 
 ## GitHub Pages Deploy
 
-GitHub Pages sadece frontend yayınlar. AI proxy için ayrıca Render, Railway, Fly.io, Vercel, VPS veya benzeri Node.js destekleyen bir ortam gerekir. Bu zipte Render için `render.yaml` örneği de vardır.
+GitHub Pages only publishes the frontend. For the AI proxy, you additionally need a Node.js-supporting environment such as Render, Railway, Fly.io, Vercel, or a VPS. This zip also includes a `render.yaml` example for Render.
 
 Frontend deploy:
 
@@ -163,7 +168,7 @@ chmod +x deploy.sh
 ./deploy.sh
 ```
 
-Ardından GitHub reposunda:
+Then in your GitHub repository:
 
 ```text
 Settings → Pages → Deploy from branch → main / root → Save
@@ -171,20 +176,20 @@ Settings → Pages → Deploy from branch → main / root → Save
 
 ---
 
-## Proje Yapısı
+## Project Structure
 
 ```text
 qms-pro/
-├── index.html              # Ana sayfa, login ve uygulama
+├── index.html              # Main page, login, and application
 ├── css/
-│   └── style.css           # Dark theme, layout, animasyonlar
+│   └── style.css           # Dark theme, layout, animations
 ├── js/
-│   ├── app.js              # Küçük başlangıç hook dosyası
+│   ├── app.js              # Small startup hook file
 │   ├── core/               # State, lifecycle, auth, reset
-│   ├── features/           # DÖF, dashboard, stok/fire/şikayet, AI aksiyonları
-│   └── modules/            # Platform admin, kalite modülleri, KPI, governance, PDF, scope modülleri
+│   ├── features/           # CAR, dashboard, stock/waste/complaints, AI actions
+│   └── modules/            # Platform admin, quality modules, KPI, governance, PDF, scope modules
 ├── services/
-│   └── aiService.js        # Demo AI, kullanıcı API key modu, backend proxy ve AI output formatlama
+│   └── aiService.js        # Demo AI, user API key mode, backend proxy, and AI output formatting
 ├── server/
 │   ├── server.js           # Node.js AI proxy backend
 │   ├── package.json
@@ -204,128 +209,140 @@ qms-pro/
 
 ---
 
-## Teknoloji Stack
+## Technology Stack
 
-| Katman | Teknoloji |
+| Layer | Technology |
 |---|---|
 | Frontend | Vanilla HTML/CSS/JS |
-| Grafikler | Chart.js |
+| Charts | Chart.js |
 | AI Proxy | Node.js + Express |
-| AI Sağlayıcılar | Claude / OpenAI / Gemini |
-| Storage | Firma/çalışma alanı bazlı localStorage demo katmanı |
+| AI Providers | Claude / OpenAI / Gemini |
+| Storage | Company/workspace-based localStorage demo layer |
 | Frontend Deploy | GitHub Pages |
 | Backend Deploy | Render / Railway / Vercel / VPS |
 
 ---
 
-## Portföy Notları
+## Portfolio Notes
 
-Bu proje gıda kalite güvence süreçlerini dijital sistem mantığıyla birleştirmek için geliştirilmiştir. DÖF, HACCP, ISO 9001 ve FSSC 22000 perspektifinde kayıt, analiz, patern tespiti ve aksiyon önerisi akışlarını gösterir.
+This project was developed to combine food quality assurance processes with digital system logic. It demonstrates record, analysis, pattern detection, and action suggestion flows from a CAR, HACCP, ISO 9001, and FSSC 22000 perspective.
 
-Öne çıkan kararlar:
+Notable design decisions:
 
-- Fire oranı %5'i geçince sistem otomatik DÖF önerisi üretir.
-- Aynı kavanoz kırılma noktasında 3+ kayıt oluşunca patern uyarısı verir.
-- Stok kritik seviyeye düşünce tedarikçi e-postası oluşturur.
-- Varsayılan demo AI modu sunucusuz çalışır.
-- İstenirse kişisel API key ile gerçek AI test edilebilir.
-- Gerçek ürün için API anahtarları backend ortam değişkenlerinde kalır.
+- When the waste rate exceeds 5%, the system automatically generates a CAR suggestion.
+- When 3+ records occur at the same jar breakage point, a pattern alert is triggered.
+- When stock drops to a critical level, a supplier email is generated.
+- The default demo AI mode runs without a server.
+- If desired, real AI can be tested with a personal API key.
+- For real products, API keys remain in backend environment variables.
 
 ---
 
-## Lisans
+## License
 
-MIT — özgürce kullanabilir, fork edebilir, geliştirebilirsiniz.
+MIT — feel free to use, fork, and extend.
 
+---
 
-## Kod Mimarisi
+## Code Architecture
 
-Bu sürümde tek dosyaya yığılan ek kalite sistemi katmanları ayrıştırılmıştır.
+In this version, quality system layers that were bundled into single files have been separated out.
 
-- `js/app.js`: Küçük başlangıç hook dosyası.
-- `js/core/`: State, lifecycle, auth ve reset yardımcıları.
-- `js/features/`: DÖF workflow, dashboard/export, AI aksiyonları, stok/fire/şikayet modülleri.
-- `js/modules/platformAdmin.js`: Çok firmalı yapı, Platform Admin, Firma Yöneticisi, kurulum bekleyen firmalar.
-- `js/modules/qualityScopeModules.js`: Sorumluluk matrisi, tedarikçi risk ve yetkinlik matrisi.
-- `js/modules/advancedQualityTools.js`: FMEA RPN, SPC Cpk ve process mining hazırlık kayıtları.
-- `js/modules/qualityModules.js`: İç tetkik, kalite kontrol, doküman yönetimi ve eğitim/iyileştirme modüllerinin ana kayıt akışları.
-- `js/modules/platformRequests.js`: Dış firma kurulum başvuru formu.
-- `js/modules/kpiAnalytics.js`: KPI filtreleri, trend grafikleri, Pareto ve performans metrikleri.
-- `js/modules/qualityGovernance.js`: Yeni modüllerde detay, durum güncelleme, kanıt/ek ve işlem geçmişi.
-- `js/modules/pdfGenerator.js`: Tek tıkla PDF indirme katmanı.
-- `js/modules/bootstrap.js`: Tüm modüller yüklendikten sonra uygulamayı başlatır.
+- `js/app.js`: Small startup hook file.
+- `js/core/`: State, lifecycle, auth, and reset helpers.
+- `js/features/`: CAR workflow, dashboard/export, AI actions, stock/waste/complaint modules.
+- `js/modules/platformAdmin.js`: Multi-company structure, Platform Admin, Company Admin, pending setup companies.
+- `js/modules/qualityScopeModules.js`: Responsibility matrix, supplier risk, and competency matrix.
+- `js/modules/advancedQualityTools.js`: FMEA RPN, SPC Cpk, and process mining readiness records.
+- `js/modules/qualityModules.js`: Main record flows for internal audit, quality control, document management, and training/improvement modules.
+- `js/modules/platformRequests.js`: External company setup application form.
+- `js/modules/kpiAnalytics.js`: KPI filters, trend charts, Pareto, and performance metrics.
+- `js/modules/qualityGovernance.js`: Details, status updates, evidence/attachments, and operation history for new modules.
+- `js/modules/pdfGenerator.js`: One-click PDF download layer.
+- `js/modules/bootstrap.js`: Starts the application after all modules are loaded.
 
 ## AI Proxy Deploy (Render.com)
 
-GitHub Pages yalnızca frontend yayınlar. Gerçek AI proxy kullanmak için `server/` klasörü Render, Railway veya Vercel gibi bir servis üzerinde çalıştırılmalıdır.
+GitHub Pages only publishes the frontend. To use a real AI proxy, the `server/` folder must be run on a service such as Render, Railway, or Vercel.
 
-Render için temel akış:
+Basic flow for Render:
 
-1. Render.com üzerinde New Web Service oluştur.
-2. GitHub reposunu bağla.
-3. Root Directory olarak `qms_pro/server` veya repo yapına göre `server` seç.
-4. Environment Variables alanına gerekli API anahtarlarını ekle.
-5. Frontend içinde Bağlantı ve API Ayarları bölümünden backend endpointini yaz.
+1. Create a New Web Service on Render.com.
+2. Connect your GitHub repository.
+3. Set the Root Directory to `qms_pro/server` or `server` depending on your repo structure.
+4. Add the required API keys in the Environment Variables section.
+5. Enter the backend endpoint in the Connection & API Settings section of the frontend.
 
-Öğrenci/demo kullanımında varsayılan Demo Akıllı Analiz modu backend gerektirmez.
+For student/demo usage, the default Demo Smart Analysis mode does not require a backend.
 
+---
 
-## Rol ve Yetki Matrisi
+## Role & Permission Matrix
 
-| Rol | Kapsam | Yapabilir | Yapamaz |
+| Role | Scope | Can Do | Cannot Do |
 |---|---|---|---|
-| Platform Admin | Platform geneli | Firma oluşturur, Firma Yöneticisi atar, kurulum taleplerini onaylar/kapatır, firma silebilir | Firma içi DÖF/şikayet/stok/fire/cam kırılma/demo kayıtlarını göremez |
-| Firma Yöneticisi | Kendi firması | Kendi firmasındaki kullanıcıları ve firma içi rolleri yönetir | Başka firmaları ve Platform Admin ayarlarını yönetemez |
-| Kalite Müdürü | Kendi firması | DÖF kapatma, iptal, yeniden açma, doküman onay/revizyon süreçleri | Platform/firma hesabı yönetimi yapamaz |
-| Kalite Uzmanı | Kendi firması | İç tetkik, kalite kontrol, kök neden, aksiyon ve etkinlik kontrolü süreçlerini yürütür | Platform yönetimi yapamaz |
-| Operatör | Kendi firması | DÖF açar, kendi açık DÖF kaydını düzenler, kanıt ekler | DÖF kapatamaz, kalite modüllerini yönetemez |
+| Platform Admin | Entire platform | Creates companies, assigns Company Admins, approves/closes setup requests, can delete companies | Cannot see company-level CAR/complaint/stock/waste/jar breakage/demo records |
+| Company Admin | Own company | Manages users and company-level roles within their own company | Cannot manage other companies or Platform Admin settings |
+| Quality Manager | Own company | Close, cancel, reopen CARs; document approval/revision processes | Cannot manage platform/company accounts |
+| Quality Specialist | Own company | Conducts internal audit, quality control, root cause, action, and effectiveness check processes | Cannot manage platform |
+| Operator | Own company | Opens CARs, edits their own open CAR records, adds evidence | Cannot close CARs, cannot manage quality modules |
 
-## Çok Firmalı SaaS Simülasyonu
+---
 
-Bu proje canlı Supabase altyapısına geçmeden önce çok firmalı SaaS mantığını localStorage üzerinde simüle eder.
+## Multi-Company SaaS Simulation
 
-- Her firma ayrı çalışma alanı gibi davranır.
-- Firma kullanıcıları yalnızca kendi firma alanındaki kalite kayıtlarını görür.
-- Platform Admin, gizlilik gereği firma içi kalite kayıtlarını görmez.
-- Firma kurulum başvurusu dış formdan alınır ve admin panelindeki Kurulum Bekleyen alanına düşer.
-- Admin başvurudan kurum hesabı açabilir ve ilk kullanıcıyı Firma Yöneticisi olarak atar.
+This project simulates multi-company SaaS logic using localStorage before migrating to a live Supabase infrastructure.
 
-## KPI Test Notları
+- Each company behaves as a separate workspace.
+- Company users see only quality records in their own company area.
+- Platform Admin cannot see company-level quality records for privacy reasons.
+- Company setup applications are received via an external form and appear in the Pending Setup section of the admin panel.
+- Admin can open a company account from the application and assign the first user as Company Admin.
 
-KPI paneli demo veriyle test edilirken Mayıs-Haziran 2026 tarih aralığı kullanılabilir.
+---
 
-Kontrol edilebilecek akışlar:
+## KPI Test Notes
 
-1. Demo veri yükle.
-2. KPI paneline gir.
-3. Tarih aralığını Mayıs-Haziran 2026 yap.
-4. Bölüm filtresiyle Kalite / Üretim / Depo ayrımını test et.
-5. Trend grafiği, Pareto, ortalama kapanış günü, geciken aksiyon oranı ve tekrarlayan uygunsuzluk oranını kontrol et.
+When testing the KPI panel with demo data, the May–June 2026 date range can be used.
 
-## QC Otomatik Karar Testi
+Flows to check:
 
-Kalite Kontrol Formları için örnek test:
+1. Load demo data.
+2. Enter the KPI panel.
+3. Set the date range to May–June 2026.
+4. Test the Quality / Production / Warehouse breakdown with the department filter.
+5. Check the trend chart, Pareto, average closure days, overdue action rate, and recurring nonconformance rate.
+
+---
+
+## QC Automatic Decision Test
+
+Sample test for Quality Control Forms:
 
 ```text
-Ürün/Lot: Test Lot
-Parametre: pH
-Sonuç: 4.2
-Birim: pH
-Alt Limit: 3.2
-Üst Limit: 3.8
+Product/Lot: Test Lot
+Parameter:   pH
+Result:      4.2
+Unit:        pH
+Lower Limit: 3.2
+Upper Limit: 3.8
 ```
 
-Beklenen sonuç: Sistem karar alanını otomatik olarak `Uygunsuz` önerir. Bu kayıttan DÖF oluşturma butonu aktif görünür.
+Expected result: The system automatically suggests `Nonconforming` in the decision field. The button to create a CAR from this record becomes active.
 
-## Statik Panel Notu
+---
 
-`panel-ai`, `panel-improvement`, `panel-kpi`, `panel-qc`, `panel-audit`, `panel-docs` HTML içinde statik panel olarak bulunur. Platform Admin için ayrıca `platform-privacy-home` ve fallback olarak `panel-platform` eklenmiştir. `showPanel()` artık panel bulunamadığında uygulamayı kırmadan uyarı verir.
+## Static Panel Note
 
-## Firma Yöneticisi Giriş Maili Taslak Akışı
+`panel-ai`, `panel-improvement`, `panel-kpi`, `panel-qc`, `panel-audit`, `panel-docs` exist as static panels in the HTML. Additionally, `platform-privacy-home` and `panel-platform` as a fallback have been added for Platform Admin. `showPanel()` now gives a warning without breaking the application when a panel cannot be found.
 
-Platform Admin yeni bir firma oluştururken artık iki ayrı e-posta mantığı kullanılır:
+---
 
-- QMS Pro giriş e-postası: Sisteme giriş için kullanılan platform hesabıdır.
-- Kişisel e-posta: Şifre ve giriş bilgilerinin manuel gönderileceği alıcı adresidir.
+## Company Admin Login Email Draft Flow
 
-Bu demo sürümde gerçek mail gönderimi yapılmaz. Sistem, firma oluşturulduğunda giriş bilgilerini içeren bir mail taslağı hazırlar ve Platform Admin bu taslağı kopyalayıp kişisel e-postaya manuel gönderebilir. Oluşturulan Firma Yöneticisi ilk girişinde geçici şifreyi değiştirmeden panele devam edemez.
+When Platform Admin creates a new company, two separate email logics are now used:
+
+- **QMS Pro login email**: The platform account used to log into the system.
+- **Personal email**: The recipient address where the password and login credentials will be sent manually.
+
+In this demo version, no real email is sent. When a company is created, the system prepares a mail draft containing the login credentials, and the Platform Admin can copy this draft and manually send it to the personal email. The newly created Company Admin cannot proceed to the dashboard on their first login without changing the temporary password.
